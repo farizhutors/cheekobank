@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheeko Bank | Simpan Sigap, Transaksi Lantam 24/7</title>
+<meta name="description" content="Cheeko Bank (PT Bank Cheeko Digital Indonesia): tabungan, giro, deposito, dan kredit digital. Media role play simulasi pelayanan bank digital. Buka rekening 100% online, transaksi 24/7 lewat Cheeko Lantam.">
+<meta name="theme-color" content="#FAC7E1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- ============ SPRITE SVG (ikon & maskot internal) ============ -->
+<svg hidden aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol id="i-hamster" viewBox="0 0 64 64">
+      <circle cx="14" cy="16" r="8" fill="#E9A98A"/>
+      <circle cx="50" cy="16" r="8" fill="#E9A98A"/>
+      <circle cx="14" cy="16" r="4" fill="#FAC7E1"/>
+      <circle cx="50" cy="16" r="4" fill="#FAC7E1"/>
+      <ellipse cx="32" cy="36" rx="24" ry="21" fill="#FFD9B0"/>
+      <ellipse cx="13" cy="42" rx="9" ry="7" fill="#FAC7E1"/>
+      <ellipse cx="51" cy="42" rx="9" ry="7" fill="#FAC7E1"/>
+      <circle cx="23" cy="31" r="3" fill="#3A1229"/>
+      <circle cx="41" cy="31" r="3" fill="#3A1229"/>
+      <circle cx="24" cy="30" r="1" fill="#fff"/>
+      <circle cx="42" cy="30" r="1" fill="#fff"/>
+      <ellipse cx="32" cy="38" rx="3.5" ry="2.5" fill="#A5467C"/>
+      <path d="M27 43q5 5 10 0" stroke="#3A1229" fill="none" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 1112 0v6l1.5 2h-15L6 17z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 118 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5M12 8h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9v1a3 3 0 01-6 0 3 3 0 01-4 0 3 3 0 01-6 0V9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 12v8h14v-8M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19L12 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M4 7h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 7l-2.5 6a3 3 0 005 0L4 7zM20 7l-2.5 6a3 3 0 005 0L20 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9M7 17H4.5v-8h15v8H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7.5 9L12 4.5 16.5 9M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+<!-- ============ BANNER KUNCI PERANGKAT ============ -->
+<div class="lock-banner" id="lockBanner" role="alert" hidden>
+  <svg width="20" height="20" aria-hidden="true"><use href="#i-lock"/></svg>
+  <span>Perangkat terkunci <strong class="num" id="lockCountdown">60</strong> detik karena 3 kali salah memasukkan PIN atau passcode. Input PIN dinonaktifkan sementara.</span>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#beranda" data-route="beranda" aria-label="Cheeko Bank, ke Beranda">
+      <svg class="brand-mark" width="40" height="40" aria-hidden="true"><use href="#i-hamster"/></svg>
+      <span class="brand-text">Cheeko<span class="brand-sub">Bank</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+      <ul>
+        <li><a href="#beranda" data-route="beranda">Beranda</a></li>
+        <li><a href="#profil" data-route="profil">Profil</a></li>
+        <li><a href="#simpanan" data-route="simpanan">Simpanan</a></li>
+        <li><a href="#kredit" data-route="kredit">Kredit</a></li>
+        <li><a href="#lantam" data-route="lantam">Lantam</a></li>
+        <li><a href="#admin" data-route="admin">Portal Pegawai</a></li>
+        <li><button class="nav-utility nav-utility-btn" type="button" data-open-summary>Rangkuman Sesi</button></li>
+      </ul>
+      <a class="btn btn-primary nav-cta" id="navOpenAccount" href="#daftar" data-route="daftar" data-open-account="">Buka Rekening</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Buka menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- =====================================================
+     VIEW 1: BERANDA
+     ===================================================== -->
+<section class="view is-active" data-view="beranda" aria-labelledby="h-beranda">
+  <div class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="social-proof">
+          <span class="avatars" aria-hidden="true">
+            <svg width="30" height="30"><use href="#i-hamster"/></svg>
+            <svg width="30" height="30"><use href="#i-hamster"/></svg>
+            <svg width="30" height="30"><use href="#i-hamster"/></svg>
+          </span>
+          50rb+ Nasabah Muda Aktif
+        </p>
+        <h1 id="h-beranda" class="hero-title">
+          Simpan Sigap, Transaksi Lantam
+          <span class="scribble">24/7.
+            <svg viewBox="0 0 220 80" preserveAspectRatio="none" aria-hidden="true"><path d="M12 44C10 20 70 6 118 8c52 2 98 16 94 36-4 22-62 30-112 28C46 70 6 62 14 38c4-12 28-22 60-26" fill="none" stroke="#004AFD" stroke-width="4" stroke-linecap="round"/></svg>
+          </span>
+        </h1>
+        <p class="hero-lead">Buka tabungan, giro, atau deposito dari ponsel dalam empat langkah. Transfer, bayar tagihan, scan QRIS, dan tarik tunai di gerai Teman Cheeko kapan saja lewat Cheeko Lantam.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#daftar" data-route="daftar" data-open-account="">Buka Rekening Sekarang →</a>
+          <a class="btn btn-ghost btn-lg" href="#lantam" data-route="lantam">Coba Cheeko Lantam →</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="card3d-wrap" id="tiltWrap">
+          <div class="card3d" id="tiltCard" aria-label="Kartu debit virtual Cheeko Bank">
+            <div class="card3d-shine" aria-hidden="true"></div>
+            <div class="card3d-top">
+              <span class="card3d-brand">
+                <svg width="34" height="34" aria-hidden="true"><use href="#i-hamster"/></svg>
+                Cheeko Bank
+              </span>
+              <svg class="contactless" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M9 8c3 4 3 10 0 14M14 5c4.5 6 4.5 14 0 20M19 2c6 8 6 18 0 26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/></svg>
+            </div>
+            <svg class="chip" width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+              <rect width="48" height="36" rx="7" fill="#FAC7E1"/>
+              <path d="M0 12h48M0 24h48M16 0v36M32 0v36" stroke="#A5467C" stroke-width="1.5" fill="none"/>
+              <rect x="16" y="12" width="16" height="12" rx="3" fill="#FFF9FC" stroke="#A5467C" stroke-width="1.5"/>
+            </svg>
+            <p class="card3d-number num" data-bind="cardNumber">8801 •••• •••• 2026</p>
+            <div class="card3d-bottom">
+              <div>
+                <span class="card3d-label">Pemegang kartu</span>
+                <strong class="card3d-name" data-bind="name">NAMA NASABAH</strong>
+              </div>
+              <div class="card3d-net" aria-hidden="true">
+                <svg width="56" height="36" viewBox="0 0 56 36"><circle cx="20" cy="18" r="16" fill="#004AFD" opacity=".9"/><circle cx="36" cy="18" r="16" fill="#FAC7E1" opacity=".9"/></svg>
+                <span>GPN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="hero-note">Gerakkan kursor di atas kartu untuk memiringkannya. Klik untuk membaliknya.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <ul class="metrics" aria-label="Keunggulan Cheeko Bank">
+      <li><strong class="metric-num num" data-count="24" data-suffix="/7" data-format="id">24/7</strong><span>Layanan Lantam</span></li>
+      <li><strong class="metric-num num" data-count="0" data-prefix="Rp" data-format="id">Rp0</strong><span>Admin Daily</span></li>
+      <li><strong class="metric-num num" data-count="2500" data-prefix="Rp" data-format="id">Rp2.500</strong><span>BI-FAST flat per transaksi</span></li>
+      <li><strong class="metric-num num" data-count="2" data-prefix="s.d. Rp" data-suffix=" M" data-format="id">s.d. Rp2 M</strong><span>Dijamin LPS</span></li>
+    </ul>
+  </div>
+
+  <div class="container">
+    <div class="network" aria-label="Jaringan ekosistem pembayaran">
+      <p>Terhubung ke jaringan:</p>
+      <ul>
+        <li>BI-FAST</li><li>QRIS</li><li>GPN</li><li>ATM Bersama</li><li>PRIMA</li><li>GoPay</li><li>OVO</li><li>DANA</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="section-head">
+      <h2>Empat rekening, satu aplikasi</h2>
+      <p>Pilih sesuai kebutuhan: uang harian, target menabung, kas usaha, atau dana berjangka. Nasabah baru diverifikasi dan menerima kartu fisik dari Customer Service, lalu mengaktifkan kartu dan rekening dengan setoran awal Rp50.000 ke Teller.</p>
+    </div>
+    <div class="grid grid-4" id="homeProducts">
+      <article class="product p-daily">
+        <h3>Cheeko Daily</h3>
+        <p class="product-type">Tabungan harian</p>
+        <p class="product-hl num">Bunga s.d. 3,5% p.a.</p>
+        <p>Admin Rp0, saldo mengendap Rp20.000. BI-FAST flat Rp2.500 per transaksi.</p>
+        <a class="link-arrow" href="#daftar" data-open-account="daily">Buka Rekening Ini →</a>
+      </article>
+      <article class="product p-goal">
+        <h3>Cheeko GoalSaver</h3>
+        <p class="product-type">Tabungan rencana</p>
+        <p class="product-hl num">Bunga 4,0% p.a.</p>
+        <p>Dana terkunci dari belanja harian dan hanya cair lewat Pindah Buku ke Cheeko Daily. Cocok untuk Dana Darurat, Wisuda, Traveling, Modal Usaha.</p>
+        <a class="link-arrow" href="#daftar" data-open-account="goalsaver">Buka Rekening Ini →</a>
+      </article>
+      <article class="product p-biz">
+        <h3>Cheeko BizGiro</h3>
+        <p class="product-type">Giro UMKM</p>
+        <p class="product-hl num">Jasa giro 1,5% p.a.</p>
+        <p>Saldo mengendap Rp100.000. Admin Rp15.000 per bulan, gratis jika saldo rata-rata minimal Rp10 juta. Limit transfer Rp100 juta per hari.</p>
+        <a class="link-arrow" href="#daftar" data-open-account="bizgiro">Buka Rekening Ini →</a>
+      </article>
+      <article class="product p-vault">
+        <h3>Cheeko Vault</h3>
+        <p class="product-type">Deposito berjangka</p>
+        <p class="product-hl num">Bunga s.d. 5,00% p.a.</p>
+        <p>Tenor 1, 3, 6, atau 12 bulan, penempatan mulai Rp1.000.000. Dijamin LPS sampai Rp2 Miliar.</p>
+        <a class="link-arrow" href="#daftar" data-open-account="vault">Buka Rekening Ini →</a>
+      </article>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="section-head">
+      <h2>Buka rekening dalam empat langkah</h2>
+      <p>Tanpa antre, tanpa formulir kertas. Setelah selesai, Customer Service memverifikasi dan mengaktifkan akun Anda.</p>
+    </div>
+    <ol class="stepper">
+      <li><a href="#daftar" data-route="daftar" data-open-account=""><span class="step-n">1</span><strong>Pilih produk</strong><span>Daily, GoalSaver, BizGiro, atau Vault.</span></a></li>
+      <li><a href="#daftar" data-route="daftar" data-open-account=""><span class="step-n">2</span><strong>Isi data diri</strong><span>Formulir menyesuaikan produk pilihan Anda.</span></a></li>
+      <li><a href="#daftar" data-route="daftar" data-open-account=""><span class="step-n">3</span><strong>Verifikasi e-KYC</strong><span>Pindai e-KTP dan wajah secara digital.</span></a></li>
+      <li><a href="#daftar" data-route="daftar" data-open-account=""><span class="step-n">4</span><strong>Buat PIN 6 digit</strong><span>Pendaftaran terkirim, menunggu aktivasi CS.</span></a></li>
+    </ol>
+  </div>
+
+  <div class="container section">
+    <article class="agent-teaser" id="homeAgents">
+      <div class="agent-teaser-copy">
+        <h2>Teman Cheeko: tarik dan setor tunai tanpa kartu</h2>
+        <p>Tarik tunai atau setor tunai di warung, kantin, dan gerai ritel terdekat. Masukkan PIN di Cheeko Lantam, terima kode token 6 digit berlaku 15 menit, lalu tunjukkan ke gerai. Tersedia di 4 Agen Teman Cheeko dan 2 gerai ritel mitra (Indomaret, Alfamart/Alfamidi).</p>
+        <a class="btn btn-primary btn-lg" href="#lantam" data-route="lantam" data-open-lantam-tab="agent">Cari Gerai Terdekat →</a>
+      </div>
+      <svg class="agent-teaser-art" viewBox="0 0 280 200" role="img" aria-label="Ilustrasi warung Teman Cheeko dengan hamster penjaga">
+        <rect x="20" y="150" width="240" height="14" rx="7" fill="#FAC7E1" opacity=".4"/>
+        <path d="M40 70l16-34h168l16 34v10a22 22 0 01-44 0 22 22 0 01-44 0 22 22 0 01-44 0 22 22 0 01-44 0V70z" fill="#A5467C"/>
+        <path d="M56 36h168l16 34H40l16-34z" fill="#FAC7E1"/>
+        <rect x="52" y="100" width="176" height="52" rx="6" fill="#FFF9FC"/>
+        <rect x="64" y="110" width="104" height="30" rx="6" fill="#004AFD"/>
+        <text x="116" y="130" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12" fill="#fff">Teman Cheeko</text>
+        <rect x="180" y="112" width="36" height="40" rx="6" fill="#FAC7E1"/>
+        <use href="#i-hamster" x="182" y="116" width="32" height="32"/>
+      </svg>
+    </article>
+  </div>
+</section>
+
+<!-- =====================================================
+     VIEW 2: PROFIL
+     ===================================================== -->
+<section class="view" data-view="profil" aria-labelledby="h-profil">
+  <div class="page-head">
+    <div class="container">
+      <h1 id="h-profil">Profil Cheeko Bank</h1>
+      <p class="lead">PT Bank Cheeko Digital Indonesia adalah bank umum konvensional dengan layanan digital terintegrasi 24/7. Kami menamai diri dari hamster karena cara kerjanya mirip perbankan yang sehat: menyimpan dengan tekun, berputar tanpa henti, dan selalu waspada.</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="vm-grid">
+      <article class="vm-card">
+        <h2>Visi</h2>
+        <p>Menjadi bank digital pilihan generasi muda dan pelaku usaha mikro Indonesia yang membuat menabung, bertransaksi, dan bertumbuh terasa sigap dan aman.</p>
+      </article>
+      <article class="vm-card">
+        <h2>Misi</h2>
+        <ol class="mission-list">
+          <li>Menyediakan layanan simpanan dan pembayaran digital 24/7 dengan biaya yang transparan.</li>
+          <li>Menyalurkan dana ke pembiayaan produktif yang menggerakkan UMKM dan kebutuhan konsumtif yang wajar, dengan analisis kredit yang disiplin.</li>
+          <li>Menjaga keamanan data dan dana nasabah lewat e-KYC, PIN, edukasi anti-phishing, serta kepatuhan pada POJK dan UU PDP.</li>
+        </ol>
+      </article>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="section-head">
+      <h2>Enam pilar filosofi hamster</h2>
+      <p>Setiap pilar menjelaskan satu fungsi bank dan satu perilaku hamster yang menjadi analoginya.</p>
+    </div>
+    <div class="bento" id="bento">
+      <article class="bento-card b-pipi reveal">
+        <h3>Kantung Pipi</h3>
+        <p class="bento-sub">Likuiditas harian</p>
+        <p>Hamster menyimpan makanan di pipi untuk dipakai kapan saja. Cheeko Daily dan GoalSaver menjaga dana tetap siap dipakai atau siap ditabung.</p>
+      </article>
+      <article class="bento-card b-sarang reveal">
+        <h3>Menimbun di Sarang</h3>
+        <p class="bento-sub">Aset jangka panjang</p>
+        <p>Cadangan yang disimpan rapi untuk musim sulit. Cheeko Vault memberi imbal hasil pasti selama tenor.</p>
+      </article>
+      <article class="bento-card b-roda reveal" id="wheelCard" tabindex="0" role="button" aria-label="Roda Putar: klik untuk mempercepat putaran">
+        <div class="wheel-box">
+          <svg class="wheel" id="wheelSvg" viewBox="0 0 200 200" aria-hidden="true">
+            <g class="wheel-spin">
+              <circle cx="100" cy="100" r="88" fill="none" stroke="#A5467C" stroke-width="7"/>
+              <circle cx="100" cy="100" r="76" fill="none" stroke="#A5467C" stroke-width="2" opacity=".5"/>
+              <g stroke="#A5467C" stroke-width="4" stroke-linecap="round">
+                <line x1="100" y1="12" x2="100" y2="188"/>
+                <line x1="12" y1="100" x2="188" y2="100"/>
+                <line x1="38" y1="38" x2="162" y2="162"/>
+                <line x1="162" y1="38" x2="38" y2="162"/>
+              </g>
+              <circle cx="100" cy="100" r="9" fill="#004AFD"/>
+            </g>
+            <g class="wheel-runner">
+              <ellipse cx="100" cy="166" rx="22" ry="5" fill="#3A1229" opacity=".12"/>
+              <use href="#i-hamster" x="76" y="124" width="48" height="48"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h3>Roda Putar</h3>
+          <p class="bento-sub">Perputaran uang & cash flow</p>
+          <p>Dana yang dihimpun dari nasabah diputar ke pembiayaan produktif lewat Cheeko BizGiro, FlexiCash, dan GrowUMKM. Roda tidak berhenti, kas usaha ikut bergerak.</p>
+        </div>
+      </article>
+      <article class="bento-card b-waspada reveal">
+        <h3>Teritorial & Waspada</h3>
+        <p class="bento-sub">Keamanan siber</p>
+        <p>e-KYC, PIN 6 digit, kunci perangkat 60 detik, dan sesi otomatis berakhir setelah 15 menit. Cheeko tidak pernah meminta PIN atau OTP lewat telepon, chat, maupun email.</p>
+      </article>
+      <article class="bento-card b-nokturnal reveal">
+        <h3>Aktif Nokturnal</h3>
+        <p class="bento-sub">Layanan 24/7</p>
+        <p>Cheeko Lantam dan gerai Teman Cheeko melayani transfer, tagihan, QRIS, dan tunai tanpa kartu di luar jam kantor.</p>
+      </article>
+      <article class="bento-card b-terowongan reveal">
+        <h3>Terowongan Bawah Tanah</h3>
+        <p class="bento-sub">Infrastruktur transaksi</p>
+        <p>BI-FAST, QRIS, GPN, ATM Bersama, PRIMA, dan e-wallet terhubung lewat satu jalur yang rapi di balik layar.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="section-head">
+      <h2>Siapa yang melayani Anda</h2>
+      <p>Lima peran bekerja bersama dalam satu alur pelayanan, dari pendaftaran sampai pencairan kredit.</p>
+    </div>
+    <div class="role-grid" id="profilRoles">
+      <article class="role-card" data-role="Nasabah">
+        <span class="role-chip">N Nasabah</span>
+        <h3>Nasabah</h3>
+        <p>Mendaftar, verifikasi e-KYC, bertransaksi lewat Cheeko Lantam, mengajukan kredit, dan membayar cicilan.</p>
+      </article>
+      <article class="role-card" data-role="Customer Service">
+        <span class="role-chip">C Customer Service</span>
+        <h3>Customer Service</h3>
+        <p>Dua petugas yang memverifikasi pendaftaran, mengaktifkan, menolak, atau memblokir akun, serta menangani pengaduan.</p>
+      </article>
+      <article class="role-card" data-role="Teller">
+        <span class="role-chip">T Teller</span>
+        <h3>Teller</h3>
+        <p>Melayani setor tunai di loket sesuai prinsip APU-PPT, dan mencairkan dana kredit yang sudah disetujui Analis Kredit.</p>
+      </article>
+      <article class="role-card" data-role="Digital Banking Officer">
+        <span class="role-chip">D Digital Banking Officer</span>
+        <h3>Digital Banking Officer</h3>
+        <p>Menjalankan kontrol waktu simulasi dan tutup buku, memantau agen Teman Cheeko, serta mengelola cadangan data.</p>
+      </article>
+      <article class="role-card" data-role="Analis Kredit">
+        <span class="role-chip">A Analis Kredit</span>
+        <h3>Analis Kredit</h3>
+        <p>Menganalisis aspek 6C, menghitung DSR, memeriksa dokumen, memberi rekomendasi, lalu menyetujui atau menolak pengajuan.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="section-head">
+      <h2>Siapa yang kami layani</h2>
+      <p>Empat kelompok nasabah dengan kebutuhan dan produk utama yang berbeda.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="matrix">
+        <caption class="sr-only">Matriks segmentasi nasabah Cheeko Bank</caption>
+        <thead>
+          <tr><th scope="col">Segmen</th><th scope="col">Kebutuhan utama</th><th scope="col">Produk utama</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Pelajar & Mahasiswa</th><td>Uang saku, bayar UKT, menabung untuk wisuda dan traveling</td><td>Cheeko Daily, Cheeko GoalSaver</td></tr>
+          <tr><th scope="row">Karyawan / First-Jobber</th><td>Gaji masuk, transfer rutin, dana darurat, kebutuhan dana cepat</td><td>Cheeko Daily, GoalSaver, Vault, FlexiCash</td></tr>
+          <tr><th scope="row">Kreator & UMKM</th><td>Terima pembayaran QRIS, memisahkan kas usaha, modal kerja</td><td>Cheeko BizGiro, GrowUMKM, Daily</td></tr>
+          <tr><th scope="row">Perusahaan & Investor</th><td>Mengelola kas operasional, menempatkan dana berimbal hasil pasti</td><td>Cheeko BizGiro, Cheeko Vault</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="section-head">
+      <h2>Kantor operasional dan jaringan tunai</h2>
+      <p>Layanan utama tetap digital. Kantor fisik melayani bantuan tatap muka dan setor tunai di loket Teller.</p>
+    </div>
+    <div class="office-layout">
+      <ul class="offices">
+        <li><strong>Kantor Pusat Jakarta</strong><span>Menara Cheeko, Jl. Jenderal Sudirman Kav. 52, Jakarta Selatan</span></li>
+        <li><strong>Kantor Cabang Utama Palembang</strong><span>Jl. Kapten A. Rivai No. 21, Palembang, Sumatera Selatan</span></li>
+        <li><strong>Kantor Cabang Utama Bandung</strong><span>Jl. Asia Afrika No. 88, Bandung, Jawa Barat</span></li>
+        <li><strong>Kantor Cabang Utama Surabaya</strong><span>Jl. Basuki Rahmat No. 120, Surabaya, Jawa Timur</span></li>
+        <li><strong>Kantor Cabang Utama Medan</strong><span>Jl. Imam Bonjol No. 45, Medan, Sumatera Utara</span></li>
+      </ul>
+      <aside class="atm-card">
+        <p class="atm-num num">120.000+</p>
+        <p>ATM Bersama dan ATM Prima di seluruh Indonesia. Tarik tunai memakai kartu debit Cheeko lewat jaringan GPN dengan biaya Rp7.500 per transaksi dan limit Rp10.000.000 per hari.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     VIEW 3: SIMPANAN
+     ===================================================== -->
+<section class="view" data-view="simpanan" aria-labelledby="h-simpanan">
+  <div class="page-head">
+    <div class="container">
+      <h1 id="h-simpanan">Produk simpanan</h1>
+      <p class="lead">Empat produk, semuanya dijamin LPS selama memenuhi ketentuan penjaminan. Bandingkan, lalu buka rekening langsung dari halaman ini. Semua rekening baru dibuka dengan saldo Rp0.</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="grid grid-2" id="savingsGrid">
+
+      <article class="product-lg p-daily" id="prod-daily">
+        <header><h2>Cheeko Daily</h2><p class="product-type">Tabungan harian</p></header>
+        <dl class="spec">
+          <div><dt>Setoran awal (ke Cheeko Daily)</dt><dd class="num">Rp50.000</dd></div>
+          <div><dt>Saldo mengendap minimum</dt><dd class="num">Rp20.000</dd></div>
+          <div><dt>Biaya administrasi</dt><dd class="num">Rp0/bulan</dd></div>
+          <div><dt>Limit transfer harian</dt><dd class="num">Rp25.000.000</dd></div>
+          <div><dt>Biaya BI-FAST</dt><dd class="num">Rp2.500 flat per transaksi</dd></div>
+        </dl>
+        <table class="tier">
+          <caption>Bunga bertingkat</caption>
+          <tbody>
+            <tr><th scope="row">Kurang dari Rp1.000.000</th><td class="num">0,5% p.a.</td></tr>
+            <tr><th scope="row">Rp1.000.000 – kurang dari Rp50.000.000</th><td class="num">2,5% p.a.</td></tr>
+            <tr><th scope="row">Rp50.000.000 ke atas</th><td class="num">3,5% p.a.</td></tr>
+          </tbody>
+        </table>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="#daftar" data-open-account="daily">Buka Rekening Ini →</a>
+          <button class="btn btn-ghost" type="button" data-open-riplay="daily">Detail & Syarat (RIPLAY)</button>
+        </div>
+      </article>
+
+      <article class="product-lg p-goal" id="prod-goalsaver">
+        <header><h2>Cheeko GoalSaver</h2><p class="product-type">Tabungan rencana / target</p></header>
+        <dl class="spec">
+          <div><dt>Setoran awal (ke Cheeko Daily)</dt><dd class="num">Rp50.000</dd></div>
+          <div><dt>Saldo mengendap minimum</dt><dd class="num">Rp0</dd></div>
+          <div><dt>Biaya administrasi</dt><dd class="num">Rp0/bulan</dd></div>
+          <div><dt>Bunga</dt><dd class="num">4,0% p.a.</dd></div>
+          <div><dt>Penarikan</dt><dd>Terkunci dari QRIS, tagihan, top-up, dan tarik tunai. Hanya cair lewat Pindah Buku ke Cheeko Daily</dd></div>
+          <div><dt>Kantong target</dt><dd>Dana Darurat, Wisuda, Traveling, Modal Usaha</dd></div>
+        </dl>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="#daftar" data-open-account="goalsaver">Buka Rekening Ini →</a>
+          <button class="btn btn-ghost" type="button" data-open-riplay="goalsaver">Detail & Syarat (RIPLAY)</button>
+        </div>
+      </article>
+
+      <article class="product-lg p-biz" id="prod-bizgiro">
+        <header><h2>Cheeko BizGiro</h2><p class="product-type">Giro UMKM</p></header>
+        <dl class="spec">
+          <div><dt>Setoran awal (ke Cheeko Daily)</dt><dd class="num">Rp50.000</dd></div>
+          <div><dt>Saldo mengendap minimum</dt><dd class="num">Rp100.000</dd></div>
+          <div><dt>Biaya administrasi</dt><dd class="num">Rp15.000/bulan</dd></div>
+          <div><dt>Gratis administrasi jika</dt><dd class="num">Saldo rata-rata ≥ Rp10.000.000</dd></div>
+          <div><dt>Limit transfer harian</dt><dd class="num">Rp100.000.000</dd></div>
+        </dl>
+        <table class="tier">
+          <caption>Jasa giro</caption>
+          <tbody>
+            <tr><th scope="row">Saldo kurang dari Rp5.000.000</th><td class="num">0%</td></tr>
+            <tr><th scope="row">Saldo Rp5.000.000 ke atas</th><td class="num">1,5% p.a.</td></tr>
+          </tbody>
+        </table>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="#daftar" data-open-account="bizgiro">Buka Rekening Ini →</a>
+          <button class="btn btn-ghost" type="button" data-open-riplay="bizgiro">Detail & Syarat (RIPLAY)</button>
+        </div>
+      </article>
+
+      <article class="product-lg p-vault" id="prod-vault">
+        <header><h2>Cheeko Vault</h2><p class="product-type">Deposito berjangka IDR</p></header>
+        <dl class="spec">
+          <div><dt>Penempatan minimum</dt><dd class="num">Rp1.000.000</dd></div>
+          <div><dt>Sumber dana</dt><dd>Debit Cheeko Daily atau setor tunai Teller</dd></div>
+          <div><dt>Jatuh tempo</dt><dd>Non-ARO (cair ke Daily) atau ARO</dd></div>
+          <div><dt>Cair sebelum jatuh tempo</dt><dd>Bunga berjalan hangus + biaya Rp25.000</dd></div>
+          <div><dt>Pajak</dt><dd>PPh Final 20% jika portofolio di atas Rp7.500.000</dd></div>
+        </dl>
+        <table class="tier">
+          <caption>Bunga per tenor</caption>
+          <tbody>
+            <tr><th scope="row">1 bulan</th><td class="num">4,25% p.a.</td></tr>
+            <tr><th scope="row">3 bulan</th><td class="num">4,50% p.a.</td></tr>
+            <tr><th scope="row">6 bulan</th><td class="num">4,75% p.a.</td></tr>
+            <tr><th scope="row">12 bulan</th><td class="num">5,00% p.a.</td></tr>
+          </tbody>
+        </table>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="#daftar" data-open-account="vault">Buka Rekening Ini →</a>
+          <button class="btn btn-ghost" type="button" data-open-riplay="vault">Detail & Syarat (RIPLAY)</button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="section-head">
+      <h2>Matriks perbandingan 4 produk</h2>
+      <p>Satu tabel untuk memilih rekening yang paling cocok. Semua angka mengikuti ketentuan produk di atas.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare-table" id="compareTable">
+        <caption class="sr-only">Perbandingan Cheeko Daily, GoalSaver, BizGiro, dan Vault</caption>
+        <thead>
+          <tr>
+            <th scope="col">Parameter</th>
+            <th scope="col" class="compare-head p-daily">Cheeko Daily</th>
+            <th scope="col" class="compare-head p-goal">Cheeko GoalSaver</th>
+            <th scope="col" class="compare-head p-biz">Cheeko BizGiro</th>
+            <th scope="col" class="compare-head p-vault">Cheeko Vault</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Jenis produk</th><td>Tabungan harian</td><td>Tabungan rencana</td><td>Giro UMKM</td><td>Deposito berjangka</td></tr>
+          <tr><th scope="row">Cocok untuk</th><td>Uang saku, gaji, transaksi harian</td><td>Target menabung (wisuda, dana darurat, traveling)</td><td>Pemilik usaha, kreator, kas operasional</td><td>Dana menganggur yang ingin imbal hasil pasti</td></tr>
+          <tr><th scope="row">Saldo awal registrasi</th><td class="num">Rp0</td><td class="num">Rp0</td><td class="num">Rp0</td><td class="num">Rp0 (penempatan dilakukan terpisah, min. Rp1.000.000)</td></tr>
+          <tr><th scope="row">Saldo mengendap minimum</th><td class="num">Rp20.000</td><td class="num">Rp0</td><td class="num">Rp100.000</td><td>Pokok terkunci selama tenor</td></tr>
+          <tr><th scope="row">Biaya administrasi</th><td class="num">Rp0</td><td class="num">Rp0</td><td class="num">Rp15.000/bln, Rp0 jika saldo rata-rata ≥ Rp10.000.000</td><td class="num">Rp0</td></tr>
+          <tr><th scope="row">Bunga / jasa giro</th><td class="num">&lt; Rp1 jt: 0,5%; Rp1 jt – &lt; Rp50 jt: 2,5%; ≥ Rp50 jt: 3,5% p.a.</td><td class="num">4,0% p.a.</td><td class="num">1,5% p.a. untuk saldo ≥ Rp5.000.000</td><td class="num">1 bln 4,25%; 3 bln 4,50%; 6 bln 4,75%; 12 bln 5,00% p.a.</td></tr>
+          <tr><th scope="row">Limit transfer harian</th><td class="num">Rp25.000.000. BI-FAST flat Rp2.500 per transaksi</td><td>Tidak ada transfer keluar</td><td class="num">Rp100.000.000. BI-FAST flat Rp2.500 per transaksi</td><td>Tidak ada</td></tr>
+          <tr><th scope="row">QRIS, Tagihan, Top-Up, Tarik Tunai</th><td>Boleh (QRIS maks. Rp10.000.000 per transaksi)</td><td>Terkunci</td><td>Boleh (QRIS maks. Rp10.000.000 per transaksi)</td><td>Terkunci</td></tr>
+          <tr><th scope="row">Cara pencairan</th><td>Bebas sesuai saldo mengendap</td><td>Hanya Pindah Buku ke Cheeko Daily</td><td>Sesuai saldo mengendap</td><td>Jatuh tempo ke Daily (Non-ARO) atau cair dini dengan penalti</td></tr>
+          <tr><th scope="row">Pajak bunga</th><td colspan="4">PPh Final 20% atas bunga/jasa giro/deposito jika total portofolio simpanan nasabah di atas Rp7.500.000. Bebas pajak (0%) jika Rp7.500.000 ke bawah.</td></tr>
+          <tr><th scope="row">Penjaminan LPS</th><td colspan="4">Dijamin LPS sampai Rp2 Miliar per nasabah per bank sesuai ketentuan penjaminan yang berlaku.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="section-head">
+      <h2>Kanal setor dan tarik tunai</h2>
+      <p>Empat jalur untuk memasukkan atau mengambil uang tunai. Biaya dan batas berbeda di tiap kanal.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="cashChannels">
+        <caption class="sr-only">Kanal setor dan tarik tunai Cheeko Bank beserta biaya dan batas</caption>
+        <thead>
+          <tr><th scope="col">Kanal</th><th scope="col">Setor tunai</th><th scope="col">Tarik tunai</th><th scope="col">Catatan</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Loket Teller</th><td class="num">Rp0 (Rp10.000 – Rp100.000.000)</td><td>–</td><td>Satu-satunya jalur setor tunai di loket bank. Wajib mencatat sumber dana</td></tr>
+          <tr><th scope="row">Agen Teman Cheeko (4 gerai)</th><td class="num">Rp1.500 (Rp50.000 – Rp5.000.000)</td><td class="num">Rp2.000 (Rp50.000 – Rp2.500.000)</td><td>Tanpa kartu, kode token 6 digit berlaku 15 menit</td></tr>
+          <tr><th scope="row">Gerai Ritel Mitra (Indomaret, Alfamart/Alfamidi)</th><td class="num">Rp3.500 (maks. Rp1.000.000)</td><td class="num">Rp3.500 (maks. Rp1.000.000)</td><td>Tanpa kartu, kode token 6 digit berlaku 15 menit</td></tr>
+          <tr><th scope="row">ATM GPN / ATM Bersama / PRIMA</th><td>–</td><td class="num">Rp7.500 per transaksi, limit Rp10.000.000 per hari</td><td>Memakai kartu debit Cheeko</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="container section" id="depoSection">
+    <div class="calc-panel">
+      <div class="calc-head">
+        <h2>Simulasi bunga Cheeko Vault</h2>
+        <p>Masukkan nominal dan pilih tenor. Pajak dihitung dari total portofolio simpanan Anda.</p>
+      </div>
+      <form class="calc-form" id="depoForm" novalidate>
+        <div class="field">
+          <label for="depoAmount">Nominal penempatan</label>
+          <div class="input-prefix"><span>Rp</span><input id="depoAmount" name="amount" type="text" inputmode="numeric" autocomplete="off" value="10.000.000"></div>
+          <p class="hint" id="depoHint">Minimal Rp1.000.000.</p>
+        </div>
+        <div class="field">
+          <label for="depoOther">Saldo simpanan lain (opsional)</label>
+          <div class="input-prefix"><span>Rp</span><input id="depoOther" name="other" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+          <p class="hint">Saldo Daily, GoalSaver, dan BizGiro Anda. Dipakai untuk menentukan dasar pajak.</p>
+        </div>
+        <fieldset class="field">
+          <legend>Tenor</legend>
+          <div class="seg" role="group" aria-label="Pilih tenor">
+            <button type="button" class="seg-btn" data-tenor="1" aria-pressed="false">1 bulan</button>
+            <button type="button" class="seg-btn" data-tenor="3" aria-pressed="false">3 bulan</button>
+            <button type="button" class="seg-btn" data-tenor="6" aria-pressed="false">6 bulan</button>
+            <button type="button" class="seg-btn is-active" data-tenor="12" aria-pressed="true">12 bulan</button>
+          </div>
+        </fieldset>
+      </form>
+      <div class="calc-result" aria-live="polite">
+        <dl>
+          <div><dt>Suku bunga</dt><dd class="num" id="depoRate">5,00% p.a.</dd></div>
+          <div><dt>Bunga bruto</dt><dd class="num" id="depoGross">Rp0</dd></div>
+          <div><dt>Potongan PPh Final 20%</dt><dd class="num" id="depoTax">Rp0</dd></div>
+          <div class="total"><dt>Total pencairan (pokok + bunga neto)</dt><dd class="num" id="depoNet">Rp0</dd></div>
+        </dl>
+        <p class="calc-note" id="depoTaxBasis">Dasar pajak: total portofolio Rp0.</p>
+        <button class="btn btn-primary" type="button" id="depoApply">Ajukan Deposito Ini →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     VIEW 4: KREDIT
+     ===================================================== -->
+<section class="view" data-view="kredit" aria-labelledby="h-kredit">
+  <div class="page-head">
+    <div class="container">
+      <h1 id="h-kredit">Produk kredit</h1>
+      <p class="lead">Dua pilihan pembiayaan: untuk kebutuhan pribadi dan untuk modal usaha. Hitung angsuran dulu, ajukan sesudahnya. Setiap pengajuan dianalisis dua analis kredit sebelum dana cair.</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="grid grid-2">
+      <article class="product-lg p-flexi" id="prod-flexicash">
+        <header><h2>Cheeko FlexiCash</h2><p class="product-type">Kredit konsumtif / KTA digital</p></header>
+        <dl class="spec">
+          <div><dt>Plafon</dt><dd class="num">Rp1.000.000 – Rp50.000.000</dd></div>
+          <div><dt>Tenor</dt><dd class="num">3, 6, 12, 24 bulan</dd></div>
+          <div><dt>Bunga</dt><dd class="num">1,25% flat/bulan</dd></div>
+          <div><dt>Provisi</dt><dd class="num">1% dari plafon, dipotong saat pencairan</dd></div>
+          <div><dt>Agunan</dt><dd>Tidak wajib</dd></div>
+          <div><dt>Syarat</dt><dd>Nasabah Cheeko berstatus Aktif dengan Cheeko Daily Aktif, e-KTP, penghasilan jelas</dd></div>
+        </dl>
+        <div class="card-actions">
+          <button class="btn btn-primary" type="button" data-credit-pick="flexicash">Hitung & Ajukan →</button>
+          <button class="btn btn-ghost" type="button" data-open-riplay="flexicash">Detail & Syarat (RIPLAY)</button>
+        </div>
+      </article>
+      <article class="product-lg p-grow" id="prod-growumkm">
+        <header><h2>Cheeko GrowUMKM</h2><p class="product-type">Kredit produktif / UMKM</p></header>
+        <dl class="spec">
+          <div><dt>Plafon</dt><dd class="num">Rp5.000.000 – Rp100.000.000</dd></div>
+          <div><dt>Tenor</dt><dd class="num">6, 12, 24, 36 bulan</dd></div>
+          <div><dt>Bunga</dt><dd class="num">0,75% flat/bulan</dd></div>
+          <div><dt>Provisi</dt><dd class="num">0,5% dari plafon, dipotong saat pencairan</dd></div>
+          <div><dt>Agunan</dt><dd>Wajib untuk plafon di atas Rp25.000.000</dd></div>
+          <div><dt>Syarat</dt><dd>Nasabah Cheeko berstatus Aktif dengan Cheeko Daily Aktif, e-KTP, NIB/SKU, usaha berjalan. Tujuan: Modal Kerja atau Investasi</dd></div>
+        </dl>
+        <div class="card-actions">
+          <button class="btn btn-primary" type="button" data-credit-pick="growumkm">Hitung & Ajukan →</button>
+          <button class="btn btn-ghost" type="button" data-open-riplay="growumkm">Detail & Syarat (RIPLAY)</button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="calc-panel">
+      <div class="calc-head">
+        <h2>Simulasi angsuran</h2>
+        <p id="kalkMethod">Metode bunga flat, 1,25% per bulan.</p>
+      </div>
+      <div class="calc-form">
+        <fieldset class="field">
+          <legend>Produk kredit</legend>
+          <div class="seg" role="group" aria-label="Pilih produk kredit">
+            <button type="button" class="seg-btn is-active" data-credit-product="flexicash" aria-pressed="true">FlexiCash</button>
+            <button type="button" class="seg-btn" data-credit-product="growumkm" aria-pressed="false">GrowUMKM</button>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="kalkAmount">Jumlah pinjaman</label>
+          <div class="input-prefix"><span>Rp</span><input id="kalkAmount" type="text" inputmode="numeric" autocomplete="off" value="10.000.000"></div>
+          <p class="hint" id="kalkHint">Plafon Rp1.000.000 – Rp50.000.000.</p>
+        </div>
+        <div class="field">
+          <label for="kalkTenor">Tenor</label>
+          <select id="kalkTenor">
+            <option value="3">3 bulan</option>
+            <option value="6">6 bulan</option>
+            <option value="12" selected>12 bulan</option>
+            <option value="24">24 bulan</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-result" aria-live="polite">
+        <dl>
+          <div class="total"><dt>Angsuran per bulan</dt><dd class="num" id="kalkInstallment">Rp0</dd></div>
+          <div><dt>Total bunga</dt><dd class="num" id="kalkInterest">Rp0</dd></div>
+          <div><dt>Provisi (dipotong saat cair)</dt><dd class="num" id="kalkProvisi">Rp0</dd></div>
+          <div><dt>Dana cair bersih</dt><dd class="num" id="kalkNet">Rp0</dd></div>
+          <div><dt>Total pembayaran</dt><dd class="num" id="kalkTotal">Rp0</dd></div>
+        </dl>
+        <button class="btn btn-primary" type="button" id="kalkUse">Gunakan Angka Ini ke Formulir →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section" id="creditFormSection">
+    <div class="section-head">
+      <h2>Formulir pengajuan kredit (analisis 6C)</h2>
+      <p>Isi dengan jujur. Analis kredit memakai jawaban Anda untuk menilai karakter, kapasitas, modal, agunan, kondisi, dan kendala. Ini simulasi, tidak ada dana nyata.</p>
+    </div>
+
+    <div class="credit-gate" id="creditGate">
+      <svg width="40" height="40" aria-hidden="true"><use href="#i-lock"/></svg>
+      <div>
+        <h3>Masuk sebagai nasabah aktif dulu</h3>
+        <p>Pengajuan kredit hanya untuk nasabah Cheeko berstatus Aktif yang memiliki rekening Cheeko Daily aktif, karena dana cair ke Daily.</p>
+      </div>
+      <div class="gate-actions">
+        <a class="btn btn-primary" id="creditGateLogin" href="#lantam" data-route="lantam">Masuk ke Cheeko Lantam →</a>
+        <a class="btn btn-ghost" id="creditGateOpen" href="#daftar" data-route="daftar" data-open-account="">Buka Rekening →</a>
+      </div>
+    </div>
+
+    <form class="form-card" id="creditForm" novalidate hidden>
+      <div class="form-top">
+        <fieldset class="field">
+          <legend>Produk yang diajukan</legend>
+          <div class="seg" role="group" aria-label="Produk yang diajukan">
+            <button type="button" class="seg-btn is-active" data-form-product="flexicash" aria-pressed="true">FlexiCash</button>
+            <button type="button" class="seg-btn" data-form-product="growumkm" aria-pressed="false">GrowUMKM</button>
+          </div>
+        </fieldset>
+        <button type="button" class="btn btn-ghost" id="creditDemoFill">Isi Data Contoh (Demo)</button>
+      </div>
+
+      <fieldset class="c-group">
+        <legend><span class="c-badge" aria-hidden="true">C</span> Condition: tujuan dan kondisi usaha atau pekerjaan</legend>
+        <p class="hint">Mengapa kami tanya ini: tujuan dan lama bekerja atau berusaha menunjukkan seberapa stabil sumber pembayaran Anda.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfPurpose">Tujuan kredit</label>
+            <select id="cfPurpose" name="purpose">
+              <option value="">Pilih tujuan</option>
+              <option>Kebutuhan pendidikan</option>
+              <option>Renovasi atau perabot</option>
+              <option>Kesehatan</option>
+              <option>Modal Kerja</option>
+              <option>Investasi (peralatan atau ekspansi usaha)</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <div class="field"><label for="cfAmount">Plafon yang diajukan</label><div class="input-prefix"><span>Rp</span><input id="cfAmount" name="amount" type="text" inputmode="numeric" autocomplete="off"></div></div>
+          <div class="field"><label for="cfTenor">Tenor</label><select id="cfTenor" name="tenor"><option value="12">12 bulan</option></select></div>
+          <div class="field">
+            <label for="cfWorkType">Pekerjaan atau usaha</label>
+            <select id="cfWorkType" name="workType">
+              <option value="">Pilih jenis</option>
+              <option>Karyawan tetap</option>
+              <option>Karyawan kontrak</option>
+              <option>Wiraswasta / pemilik usaha</option>
+              <option>Profesional / freelancer</option>
+              <option>Kreator konten</option>
+            </select>
+          </div>
+          <div class="field"><label for="cfWorkName">Nama tempat bekerja atau usaha</label><input id="cfWorkName" name="workName" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="cfWorkMonths">Lama bekerja atau berusaha (bulan)</label><input id="cfWorkMonths" name="workMonths" type="text" inputmode="numeric" maxlength="3"></div>
+        </div>
+        <div class="field">
+          <label for="cfPurposeDetail">Uraikan tujuan penggunaan dana</label>
+          <textarea id="cfPurposeDetail" name="purposeDetail" rows="3" maxlength="300"></textarea>
+        </div>
+        <div class="form-grid umkm-fields" id="umkmFields" hidden>
+          <div class="field"><label for="cfBiz">Nama usaha / brand</label><input id="cfBiz" name="bizName" type="text"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="c-group">
+        <legend><span class="c-badge" aria-hidden="true">C</span> Capacity: kemampuan membayar</legend>
+        <p class="hint">Mengapa kami tanya ini: angsuran baru ditambah cicilan lain tidak boleh melebihi 35% dari penghasilan setelah pengeluaran rutin (DSR).</p>
+        <div class="form-grid">
+          <div class="field"><label for="cfIncome">Penghasilan per bulan</label><div class="input-prefix"><span>Rp</span><input id="cfIncome" name="income" type="text" inputmode="numeric" autocomplete="off"></div></div>
+          <div class="field"><label for="cfExpense">Pengeluaran rutin per bulan</label><div class="input-prefix"><span>Rp</span><input id="cfExpense" name="expense" type="text" inputmode="numeric" autocomplete="off"></div></div>
+          <div class="field"><label for="cfOtherInstallment">Cicilan lain per bulan</label><div class="input-prefix"><span>Rp</span><input id="cfOtherInstallment" name="otherInstallment" type="text" inputmode="numeric" autocomplete="off" value="0"></div></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="c-group">
+        <legend><span class="c-badge" aria-hidden="true">C</span> Capital: modal dan aset lancar</legend>
+        <p class="hint">Mengapa kami tanya ini: modal sendiri menunjukkan seberapa besar Anda ikut menanggung risiko.</p>
+        <div class="form-grid">
+          <div class="field"><label for="cfCapital">Modal atau aset lancar</label><div class="input-prefix"><span>Rp</span><input id="cfCapital" name="capital" type="text" inputmode="numeric" autocomplete="off"></div></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="c-group">
+        <legend><span class="c-badge" aria-hidden="true">C</span> Collateral: agunan <span class="req-badge" id="collateralBadge" hidden>Wajib</span></legend>
+        <p class="hint">Mengapa kami tanya ini: agunan menjadi sumber pembayaran kedua. Wajib untuk GrowUMKM dengan plafon di atas Rp25.000.000.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfCollateralType">Jenis agunan</label>
+            <select id="cfCollateralType" name="collateralType">
+              <option>Tidak Ada</option>
+              <option>BPKB Kendaraan</option>
+              <option>Sertifikat Tanah/Bangunan</option>
+              <option>Sertifikat Apartemen (SHMSRS)</option>
+              <option>Deposito Cheeko Vault</option>
+              <option>Deposito/Tabungan Berjangka Bank Lain</option>
+              <option>Emas/Logam Mulia</option>
+              <option>Persediaan Usaha</option>
+              <option>Mesin dan Peralatan Usaha</option>
+              <option>Alat Berat/Kendaraan Operasional</option>
+              <option>Piutang Usaha</option>
+            </select>
+          </div>
+          <div class="field"><label for="cfCollateralValue">Taksiran nilai agunan</label><div class="input-prefix"><span>Rp</span><input id="cfCollateralValue" name="collateralValue" type="text" inputmode="numeric" autocomplete="off" value="0"></div></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="c-group">
+        <legend><span class="c-badge" aria-hidden="true">C</span> Character: riwayat kredit</legend>
+        <p class="hint">Mengapa kami tanya ini: riwayat pembayaran masa lalu adalah indikator itikad baik yang paling kuat.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfCreditHistory">Riwayat kredit</label>
+            <select id="cfCreditHistory" name="creditHistory">
+              <option value="">Pilih riwayat</option>
+              <option>Belum pernah</option>
+              <option>Lancar</option>
+              <option>Pernah menunggak &lt; 30 hari</option>
+              <option>Pernah macet</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="c-group">
+        <legend><span class="c-badge" aria-hidden="true">C</span> Constraint: kendala</legend>
+        <p class="hint">Mengapa kami tanya ini: kendala usaha atau pekerjaan yang diketahui sejak awal membantu analis menilai risiko dengan adil.</p>
+        <div class="field">
+          <label for="cfConstraint">Kendala usaha atau pekerjaan saat ini</label>
+          <textarea id="cfConstraint" name="constraintText" rows="3" maxlength="300"></textarea>
+        </div>
+      </fieldset>
+
+      <p class="form-error" id="creditError" role="alert" aria-live="polite"></p>
+      <div class="form-foot">
+        <p class="hint">Angsuran perkiraan <strong class="num" id="cfInstallment">Rp0</strong> per bulan. Provisi <strong class="num" id="cfProvisi">Rp0</strong>. Dana cair bersih <strong class="num" id="cfNet">Rp0</strong>.</p>
+        <button class="btn btn-primary btn-lg" type="submit">Kirim Pengajuan →</button>
+      </div>
+    </form>
+
+    <div class="ticket" id="creditTicket" hidden aria-live="polite">
+      <div class="ticket-head">
+        <span class="badge-status" id="ticketStatus">Diajukan</span>
+        <strong class="num" id="ticketNo">CK-0000</strong>
+      </div>
+      <dl class="ticket-body" id="ticketBody"></dl>
+      <div class="ticket-actions">
+        <h3>Status pengajuan</h3>
+        <ol class="timeline" id="ticketTimeline"></ol>
+        <p class="hint" id="ticketNote">Pengajuan Anda akan dianalisis dan diputuskan Analis Kredit. Bila disetujui, dana dicairkan oleh Teller.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     VIEW 5: DAFTAR (WIZARD)
+     ===================================================== -->
+<section class="view" data-view="daftar" aria-labelledby="h-daftar">
+  <div class="page-head page-head-compact">
+    <div class="container">
+      <h1 id="h-daftar">Buka rekening Cheeko</h1>
+      <p class="lead">Empat langkah, semuanya di halaman ini. Setelah mendaftar, Customer Service memverifikasi dan menyerahkan kartu fisik, lalu setoran awal Rp50.000 ke Teller mengaktifkan akun Anda. Data disimpan di perangkat ini saja.</p>
+    </div>
+  </div>
+
+  <div class="container section wizard-section">
+    <ol class="wizard-progress" id="wizardProgress" aria-label="Progres pembukaan rekening">
+      <li class="is-current" data-progress="1"><span class="step-n">1</span><span class="step-label">Pilih produk</span></li>
+      <li data-progress="2"><span class="step-n">2</span><span class="step-label">Data diri</span></li>
+      <li data-progress="3"><span class="step-n">3</span><span class="step-label">Verifikasi e-KYC</span></li>
+      <li data-progress="4"><span class="step-n">4</span><span class="step-label">PIN & kirim</span></li>
+    </ol>
+
+    <!-- Tahap 1 -->
+    <div class="wizard-step is-active" data-step="1">
+      <h2>Pilih jenis rekening</h2>
+      <div class="pick-grid" role="radiogroup" aria-label="Jenis rekening">
+        <label class="pick">
+          <input type="radio" name="product" value="daily" checked>
+          <span class="pick-body"><strong>Cheeko Daily</strong><span class="pick-type">Tabungan harian</span><span class="pick-info num">Setoran awal Rp50.000 · Admin Rp0 · Mengendap Rp20.000</span></span>
+        </label>
+        <label class="pick">
+          <input type="radio" name="product" value="goalsaver">
+          <span class="pick-body"><strong>Cheeko GoalSaver</strong><span class="pick-type">Tabungan rencana</span><span class="pick-info num">Setoran awal Rp50.000 (ke Daily) · Bunga 4,0% · Terkunci dari belanja</span></span>
+        </label>
+        <label class="pick">
+          <input type="radio" name="product" value="bizgiro">
+          <span class="pick-body"><strong>Cheeko BizGiro</strong><span class="pick-type">Giro UMKM</span><span class="pick-info num">Setoran awal Rp50.000 (ke Daily) · Mengendap Rp100.000 · Jasa giro 1,5%</span></span>
+        </label>
+        <label class="pick">
+          <input type="radio" name="product" value="vault">
+          <span class="pick-body"><strong>Cheeko Vault</strong><span class="pick-type">Deposito berjangka</span><span class="pick-info num">Penempatan min. Rp1.000.000 · Bunga 4,25% – 5,00%</span></span>
+        </label>
+      </div>
+      <p class="calc-note" id="bundleNote"><svg width="18" height="18" aria-hidden="true"><use href="#i-info"/></svg> Memilih produk selain Cheeko Daily otomatis membuat paket: Cheeko Daily (Rekening Utama) + produk pilihan. Setoran awal Rp50.000 dilakukan ke Cheeko Daily lewat Teller setelah CS memverifikasi. Daily dibutuhkan untuk pencairan kredit, Pindah Buku GoalSaver, dan pencairan Vault.</p>
+      <div class="wizard-nav">
+        <span></span>
+        <button class="btn btn-primary btn-lg" type="button" data-wizard="next">Lanjut ke Data Diri →</button>
+      </div>
+    </div>
+
+    <!-- Tahap 2 -->
+    <div class="wizard-step" data-step="2">
+      <div class="step-head">
+        <h2>Data diri dan parameter rekening</h2>
+        <button type="button" class="btn btn-ghost" id="fillSampleData">Isi Data Contoh Otomatis</button>
+      </div>
+      <p class="chosen-product">Produk dipilih: <strong id="chosenProductLabel">Cheeko Daily</strong></p>
+      <form class="form-card" id="kycForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="kName">Nama lengkap sesuai e-KTP</label><input id="kName" name="fullName" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="kNik">NIK (16 digit)</label><input id="kNik" name="nik" type="text" inputmode="numeric" maxlength="16" autocomplete="off" required></div>
+          <div class="field"><label for="kPhone">Nomor HP</label><input id="kPhone" name="phone" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="tel" required></div>
+          <div class="field"><label for="kEmail">Email</label><input id="kEmail" name="email" type="email" autocomplete="email" required></div>
+          <div class="field">
+            <label for="kJob">Pekerjaan</label>
+            <select id="kJob" name="job" required>
+              <option value="">Pilih pekerjaan</option>
+              <option>Pelajar / Mahasiswa</option>
+              <option>Karyawan Swasta</option>
+              <option>PNS / BUMN</option>
+              <option>Wiraswasta / Pemilik Usaha</option>
+              <option>Kreator / Freelancer</option>
+              <option>Profesional</option>
+            </select>
+          </div>
+          <div class="field"><label for="kAddress">Alamat domisili</label><input id="kAddress" name="address" type="text" autocomplete="street-address" required></div>
+          <div class="field">
+            <label for="kPurpose">Tujuan pembukaan rekening</label>
+            <select id="kPurpose" name="purpose" required>
+              <option value="">Pilih tujuan</option>
+              <option>Transaksi harian</option>
+              <option>Menabung untuk target</option>
+              <option>Operasional usaha</option>
+              <option>Investasi berjangka</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="kIncomeSource">Sumber dana</label>
+            <select id="kIncomeSource" name="incomeSource" required>
+              <option value="">Pilih sumber dana</option>
+              <option>Gaji</option>
+              <option>Hasil usaha</option>
+              <option>Uang saku / beasiswa</option>
+              <option>Hasil investasi</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid adaptive" data-for="goalsaver" hidden>
+          <div class="field"><label for="kGoalName">Nama target tabungan</label><input id="kGoalName" name="goalName" type="text" placeholder="Contoh: Dana Darurat"></div>
+          <div class="field"><label for="kGoalTarget">Nominal target</label><div class="input-prefix"><span>Rp</span><input id="kGoalTarget" name="goalTarget" type="text" inputmode="numeric" placeholder="5.000.000"></div></div>
+        </div>
+
+        <div class="form-grid adaptive" data-for="bizgiro" hidden>
+          <div class="field"><label for="kBizName">Nama usaha / perusahaan</label><input id="kBizName" name="bizName" type="text"></div>
+          <div class="field"><label for="kNpwp">Nomor NPWP</label><input id="kNpwp" name="npwp" type="text" inputmode="numeric" maxlength="16" placeholder="15 atau 16 digit"></div>
+          <div class="field"><label for="kNib">Nomor NIB / SKU</label><input id="kNib" name="nib" type="text" maxlength="20"></div>
+        </div>
+
+        <div class="form-grid adaptive" data-for="vault" hidden>
+          <div class="field">
+            <label for="kVaultAmount">Rencana penempatan</label>
+            <div class="input-prefix"><span>Rp</span><input id="kVaultAmount" name="vaultAmount" type="text" inputmode="numeric" autocomplete="off"></div>
+            <p class="hint">Minimal Rp1.000.000. Dana ditempatkan setelah akun aktif.</p>
+          </div>
+          <div class="field">
+            <label for="kTenor">Tenor</label>
+            <select id="kTenor" name="tenor">
+              <option value="1">1 bulan (4,25% p.a.)</option>
+              <option value="3">3 bulan (4,50% p.a.)</option>
+              <option value="6">6 bulan (4,75% p.a.)</option>
+              <option value="12" selected>12 bulan (5,00% p.a.)</option>
+            </select>
+          </div>
+          <fieldset class="field">
+            <legend>Instruksi jatuh tempo</legend>
+            <label class="radio-line"><input type="radio" name="aro" value="aro" checked> ARO, perpanjang pokok otomatis, bunga neto ke Daily</label>
+            <label class="radio-line"><input type="radio" name="aro" value="non-aro"> Non-ARO, pokok dan bunga neto cair ke Cheeko Daily</label>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Sumber dana penempatan</legend>
+            <label class="radio-line"><input type="radio" name="vaultSource" value="daily" checked> Debit Cheeko Daily</label>
+            <label class="radio-line"><input type="radio" name="vaultSource" value="teller"> Setor tunai di Teller</label>
+          </fieldset>
+        </div>
+
+        <p class="calc-note"><svg width="18" height="18" aria-hidden="true"><use href="#i-info"/></svg> Setelah Customer Service memverifikasi dan menyerahkan kartu fisik, lakukan setoran awal minimal Rp50.000 ke Teller untuk mengaktifkan kartu dan rekening.</p>
+        <p class="form-error" id="kycError" role="alert" aria-live="polite"></p>
+      </form>
+      <div class="wizard-nav">
+        <button class="btn btn-ghost btn-lg" type="button" data-wizard="prev">← Kembali</button>
+        <button class="btn btn-primary btn-lg" type="button" data-wizard="next">Lanjut ke Verifikasi →</button>
+      </div>
+    </div>
+
+    <!-- Tahap 3 -->
+    <div class="wizard-step" data-step="3">
+      <h2>Verifikasi identitas digital</h2>
+      <div class="ekyc-layout">
+        <div class="ktp" id="ktpPreview" aria-label="Pratinjau e-KTP">
+          <div class="ktp-head">
+            <svg width="26" height="26" aria-hidden="true"><use href="#i-hamster"/></svg>
+            <span>e-KTP digital (simulasi)</span>
+          </div>
+          <dl class="ktp-body">
+            <div><dt>NIK</dt><dd class="num" id="ktpNik">-</dd></div>
+            <div><dt>Nama</dt><dd id="ktpName">-</dd></div>
+            <div><dt>Pekerjaan</dt><dd id="ktpJob">-</dd></div>
+            <div><dt>Kewarganegaraan</dt><dd>WNI</dd></div>
+          </dl>
+          <div class="ktp-photo" aria-hidden="true">
+            <svg viewBox="0 0 80 100" width="80" height="100"><rect width="80" height="100" rx="8" fill="#FAC7E1"/><circle cx="40" cy="38" r="16" fill="#A5467C"/><path d="M10 100c0-24 14-36 30-36s30 12 30 36" fill="#A5467C"/></svg>
+            <span class="scan-box" id="scanBox"></span>
+            <span class="scan-line" id="scanLine"></span>
+          </div>
+        </div>
+        <div class="ekyc-panel">
+          <p>Sistem mencocokkan foto e-KTP dengan wajah Anda lewat OCR dan pemindaian biometrik. Ini simulasi 1,5 detik, kamera tidak dipakai.</p>
+          <button class="btn btn-primary btn-lg" type="button" id="runEkyc">Jalankan Pemindaian Wajah & OCR</button>
+          <p class="ekyc-status" id="ekycStatus" role="status" aria-live="polite">Belum diverifikasi.</p>
+        </div>
+      </div>
+      <div class="wizard-nav">
+        <button class="btn btn-ghost btn-lg" type="button" data-wizard="prev">← Kembali</button>
+        <button class="btn btn-primary btn-lg" type="button" data-wizard="next" id="ekycNext" disabled>Lanjut Buat PIN →</button>
+      </div>
+    </div>
+
+    <!-- Tahap 4 -->
+    <div class="wizard-step" data-step="4">
+      <h2>Buat PIN 6 digit</h2>
+      <form class="form-card narrow" id="pinForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="pPin">PIN 6 digit</label><input id="pPin" name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" class="pin-input" required></div>
+          <div class="field"><label for="pPin2">Ulangi PIN</label><input id="pPin2" name="pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" class="pin-input" required></div>
+        </div>
+        <p class="hint">Jangan memakai tanggal lahir atau angka berurutan. Cheeko tidak pernah meminta PIN Anda. Pada prototipe ini PIN disimpan sebagai teks biasa di perangkat hanya untuk simulasi.</p>
+        <label class="check-line"><input type="checkbox" name="agreeRiplay" required> Saya sudah membaca <button type="button" class="link-inline" data-open-riplay-chosen>Ringkasan Informasi Produk dan Layanan (RIPLAY)</button> produk yang saya pilih.</label>
+        <label class="check-line"><input type="checkbox" name="agreePdp" required> Saya menyetujui pemrosesan data pribadi saya sesuai UU Pelindungan Data Pribadi.</label>
+        <label class="check-line"><input type="checkbox" name="agreeAml" required> Saya menyatakan data dan sumber dana yang saya isi benar, sesuai ketentuan penerapan program APU-PPT.</label>
+        <p class="form-error" id="pinError" role="alert" aria-live="polite"></p>
+        <button class="btn btn-primary btn-lg" type="submit">Kirim Pendaftaran →</button>
+      </form>
+      <div class="wizard-nav">
+        <button class="btn btn-ghost btn-lg" type="button" data-wizard="prev">← Kembali</button>
+        <span></span>
+      </div>
+    </div>
+
+    <!-- Selamat datang -->
+    <div class="welcome" id="welcomePanel" hidden>
+      <svg class="welcome-mascot" width="120" height="120" aria-hidden="true"><use href="#i-hamster"/></svg>
+      <h2 id="welcomeTitle">Pendaftaran Anda sudah kami terima</h2>
+      <p class="lead">Rekening dibuat dengan saldo Rp0.</p>
+      <dl class="welcome-card">
+        <div><dt>Nama nasabah</dt><dd id="welcomeName">-</dd></div>
+        <div><dt>Nomor rekening</dt><dd class="num" id="welcomeNumber">-</dd></div>
+        <div><dt>Produk</dt><dd id="welcomeProduct">-</dd></div>
+        <div id="welcomeQueueRow"><dt>Nomor antrean CS</dt><dd class="num" id="welcomeQueue">-</dd></div>
+        <div><dt>Status akun</dt><dd><span class="status-chip is-menunggu" id="welcomeStatus">Menunggu</span></dd></div>
+      </dl>
+      <p class="calc-note" id="welcomeNote"><svg width="18" height="18" aria-hidden="true"><use href="#i-info"/></svg> Langkah berikutnya: petugas Customer Service memverifikasi data Anda, lalu akun diaktifkan. Setelah aktif, setor tunai lewat Teller. Verifikasi dilakukan lewat Portal Pegawai di perangkat yang sama.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" type="button" id="goLantam">Masuk ke Dashboard Cheeko Lantam →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     VIEW 6: LANTAM
+     ===================================================== -->
+<section class="view" data-view="lantam" aria-labelledby="h-lantam">
+
+  <!-- Mode tamu -->
+  <div id="lantamGuest">
+    <div class="page-head">
+      <div class="container">
+        <h1 id="h-lantam">Cheeko Lantam
+          <svg class="scribble-line" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12C60 4 120 16 180 8s90 4 116 0" fill="none" stroke="#004AFD" stroke-width="4" stroke-linecap="round"/></svg>
+        </h1>
+        <p class="lead">Dashboard perbankan yang bangun lebih pagi dari Anda dan tidur lebih larut. Transfer, tagihan, QRIS, top-up e-wallet, dan tunai tanpa kartu, kapan pun.</p>
+        <form class="form-card login-card" id="loginForm" novalidate>
+          <h2>Masuk nasabah</h2>
+          <div class="form-grid">
+            <div class="field"><label for="loginId">Nomor HP atau nomor rekening</label><input id="loginId" name="loginId" type="text" inputmode="numeric" autocomplete="username"></div>
+            <div class="field"><label for="loginPin">PIN 6 digit</label><input id="loginPin" name="loginPin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" class="pin-input"></div>
+          </div>
+          <p class="form-error" id="loginError" role="alert" aria-live="polite"></p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" type="submit">Masuk →</button>
+            <button class="btn btn-ghost btn-lg" type="button" id="loginDemo">Masuk dengan Akun Demo (Raka Pratama)</button>
+            <a class="btn btn-ghost btn-lg" href="#daftar" data-route="daftar" data-open-account="">Buka Rekening Sekarang →</a>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="container section">
+      <div class="grid grid-3 feature-grid">
+        <article class="feature"><h3>Transfer</h3><p>Sesama Cheeko gratis. BI-FAST flat Rp2.500 per transaksi.</p></article>
+        <article class="feature"><h3>Bayar tagihan</h3><p>Listrik PLN, internet, BPJS Kesehatan, dan UKT dalam satu layar. Admin Rp2.500.</p></article>
+        <article class="feature"><h3>Scan QRIS</h3><p>Bayar di kantin kampus sampai toko buku tanpa biaya admin, maksimal Rp10.000.000 per transaksi.</p></article>
+        <article class="feature"><h3>Top-up e-wallet</h3><p>GoPay, OVO, DANA, dan ShopeePay. Admin Rp1.000.</p></article>
+        <article class="feature"><h3>Teman Cheeko</h3><p>Tarik dan setor tunai tanpa kartu di agen dan gerai ritel mitra dengan kode token 15 menit.</p></article>
+        <article class="feature"><h3>Riwayat dan e-Statement</h3><p>Semua mutasi tercatat dan bisa dicetak sebagai e-Statement lengkap.</p></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mode nasabah -->
+  <div id="lantamMember" hidden>
+    <div class="container lantam-wrap">
+      <div class="lantam-head">
+        <div>
+          <p class="greeting">Halo, <strong id="greetName" data-bind="name">Nasabah</strong></p>
+          <h1 class="lantam-title" id="h-lantam-member" tabindex="-1">Dashboard Cheeko Lantam</h1>
+        </div>
+        <div class="lantam-tools">
+          <span class="session-timer" title="Sisa waktu sesi sebelum otomatis keluar"><svg width="18" height="18" aria-hidden="true"><use href="#i-clock"/></svg><span class="sr-only">Sisa sesi</span><span class="num" id="sessionTimer">15:00</span></span>
+          <button class="icon-btn" type="button" id="notifBtn" aria-haspopup="dialog" aria-label="Buka notifikasi">
+            <svg width="22" height="22" aria-hidden="true"><use href="#i-bell"/></svg>
+            <span class="badge" id="notifCount" hidden>0</span>
+          </button>
+          <button class="btn btn-ghost" type="button" id="careBtn">Lantam Care</button>
+          <button class="btn btn-ghost" type="button" data-open-summary>Rangkuman Sesi</button>
+          <button class="btn btn-ghost" type="button" id="resetDemo" hidden>Reset Demo</button>
+          <button class="btn btn-ghost" type="button" id="logoutBtn">Keluar</button>
+        </div>
+      </div>
+
+      <div class="status-banner" id="statusBanner" role="status" hidden></div>
+
+      <div class="portfolio" id="portfolio">
+        <article class="balance-card" id="mainCard" aria-label="Saldo rekening terpilih">
+          <div class="balance-top">
+            <div>
+              <p class="balance-label"><span id="mainLabel">Cheeko Daily</span> <span class="status-chip is-aktif" id="mainStatus">Aktif</span></p>
+              <p class="balance-number num" id="mainNumber">-</p>
+            </div>
+            <button class="icon-btn icon-btn-light" type="button" id="toggleBalance" aria-pressed="false" aria-label="Sembunyikan saldo">
+              <svg width="22" height="22" aria-hidden="true"><use href="#i-eye"/></svg>
+            </button>
+          </div>
+          <p class="balance-value num" id="mainBalance" aria-live="polite">Rp0</p>
+          <p class="portfolio-pill"><svg width="16" height="16" aria-hidden="true"><use href="#i-info"/></svg> Total portofolio gabungan <strong class="num" id="portfolioTotal">Rp0</strong></p>
+          <p class="calc-note-light" id="portfolioNote">Portofolio Rp7.500.000 ke bawah bebas pajak bunga.</p>
+          <div class="limit-block">
+            <div class="limit-bar" id="limitBar" role="progressbar" aria-label="Pemakaian limit transfer harian" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="limit-fill" style="width:0%"></span>
+            </div>
+            <p class="limit-meta">
+              <span>Terpakai <strong class="num" id="limitUsed">Rp0</strong></span>
+              <span>Sisa <strong class="num" id="limitLeft">Rp0</strong> dari <span class="num" id="limitMax">Rp0</span></span>
+            </p>
+            <p class="limit-meta" id="limitNA" hidden>Limit transfer harian tidak berlaku untuk rekening ini.</p>
+          </div>
+        </article>
+        <div class="other-accounts" id="otherAccounts"></div>
+        <button class="add-account" type="button" id="addAccountBtn">
+          <span aria-hidden="true">+</span> Tambah Rekening Lain
+        </button>
+      </div>
+
+      <div class="source-bar">
+        <label for="sourceSelect">Rekening aktif dan sumber dana</label>
+        <select id="sourceSelect"></select>
+      </div>
+      <p class="guard-note" id="tabGuard" role="status" hidden></p>
+
+      <div class="tabs" role="tablist" aria-label="Layanan Lantam">
+        <button class="tab is-active" role="tab" id="t-transfer" data-tab="transfer" aria-selected="true" aria-controls="tab-transfer">Transfer Dana</button>
+        <button class="tab" role="tab" id="t-bill" data-tab="bill" aria-selected="false" aria-controls="tab-bill" tabindex="-1">Pembayaran Tagihan</button>
+        <button class="tab" role="tab" id="t-qris" data-tab="qris" aria-selected="false" aria-controls="tab-qris" tabindex="-1">Simulasi QRIS</button>
+        <button class="tab" role="tab" id="t-topup" data-tab="topup" aria-selected="false" aria-controls="tab-topup" tabindex="-1">Top-Up E-Wallet</button>
+        <button class="tab" role="tab" id="t-agent" data-tab="agent" aria-selected="false" aria-controls="tab-agent" tabindex="-1">Teman Cheeko</button>
+        <button class="tab" role="tab" id="t-savings" data-tab="savings" aria-selected="false" aria-controls="tab-savings" tabindex="-1">Simpanan & Deposito</button>
+        <button class="tab" role="tab" id="t-loan" data-tab="loan" aria-selected="false" aria-controls="tab-loan" tabindex="-1">Kredit & Cicilan</button>
+        <button class="tab" role="tab" id="t-history" data-tab="history" aria-selected="false" aria-controls="tab-history" tabindex="-1">Riwayat Transaksi</button>
+        <button class="tab" role="tab" id="t-security" data-tab="security" aria-selected="false" aria-controls="tab-security" tabindex="-1">Profil & Keamanan</button>
+      </div>
+
+      <!-- Tab: Transfer -->
+      <div class="tab-panel is-active" role="tabpanel" id="tab-transfer" aria-labelledby="t-transfer">
+        <form class="form-card" id="transferForm" novalidate>
+          <fieldset class="field">
+            <legend>Jenis transfer</legend>
+            <div class="seg" role="group">
+              <button type="button" class="seg-btn is-active" data-method="internal" aria-pressed="true">Sesama Cheeko Bank</button>
+              <button type="button" class="seg-btn" data-method="bifast" aria-pressed="false">BI-FAST Antarbank</button>
+              <button type="button" class="seg-btn" data-method="skn" aria-pressed="false">SKN (Kliring)</button>
+              <button type="button" class="seg-btn" data-method="rtgs" aria-pressed="false">RTGS</button>
+            </div>
+          </fieldset>
+          <div class="fav" aria-label="Kontak favorit">
+            <p class="fav-title">Kontak favorit</p>
+            <div class="fav-list" id="favContacts">
+              <button type="button" class="chip" data-fav-name="Dinda Maharani" data-fav-bank="Cheeko Bank" data-fav-account="88012026045">Dinda Maharani</button>
+              <button type="button" class="chip" data-fav-name="Bayu Saputra" data-fav-bank="BCA" data-fav-account="7301928465">Bayu Saputra</button>
+              <button type="button" class="chip" data-fav-name="Ibu Ratna" data-fav-bank="Mandiri" data-fav-account="1130024681357">Ibu Ratna</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field" id="bankField" hidden>
+              <label for="trBank">Bank tujuan</label>
+              <select id="trBank" name="bank">
+                <option value="">Pilih bank</option>
+                <option>BCA</option><option>Mandiri</option><option>BNI</option><option>BRI</option><option>BSI</option><option>CIMB Niaga</option><option>Permata</option>
+              </select>
+            </div>
+            <div class="field"><label for="trAccount">Nomor rekening tujuan</label><input id="trAccount" name="account" type="text" inputmode="numeric" autocomplete="off"></div>
+            <div class="field"><label for="trName">Nama penerima</label><input id="trName" name="recipient" type="text" autocomplete="off"></div>
+            <div class="field"><label for="trAmount">Nominal transfer</label><div class="input-prefix"><span>Rp</span><input id="trAmount" name="amount" type="text" inputmode="numeric" autocomplete="off"></div></div>
+            <div class="field"><label for="trNote">Catatan (opsional)</label><input id="trNote" name="note" type="text" maxlength="60"></div>
+            <div class="field"><label for="trPin">PIN 6 digit</label><input id="trPin" name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="pin-input"></div>
+          </div>
+          <p class="fee-line">Biaya transfer: <strong class="num" id="transferFee">Rp0</strong> <span id="transferFeeNote">Sesama Cheeko Bank gratis.</span></p>
+          <p class="form-error" id="transferError" role="alert" aria-live="polite"></p>
+          <button class="btn btn-primary btn-lg" type="submit">Kirim Uang →</button>
+        </form>
+      </div>
+
+      <!-- Tab: Tagihan -->
+      <div class="tab-panel" role="tabpanel" id="tab-bill" aria-labelledby="t-bill" hidden>
+        <form class="form-card" id="billForm" novalidate>
+          <fieldset class="field">
+            <legend>Jenis tagihan</legend>
+            <div class="seg seg-wrap" role="group">
+              <button type="button" class="seg-btn is-active" data-bill="pln" aria-pressed="true">Listrik PLN</button>
+              <button type="button" class="seg-btn" data-bill="internet" aria-pressed="false">Internet & Wi-Fi</button>
+              <button type="button" class="seg-btn" data-bill="bpjs" aria-pressed="false">BPJS Kesehatan</button>
+              <button type="button" class="seg-btn" data-bill="ukt" aria-pressed="false">UKT Pendidikan</button>
+            </div>
+          </fieldset>
+          <div class="form-grid">
+            <div class="field"><label for="blId" id="blIdLabel">Nomor meter / ID pelanggan</label><input id="blId" name="custId" type="text" inputmode="numeric" autocomplete="off"></div>
+            <div class="field"><label for="blAmount">Nominal tagihan</label><div class="input-prefix"><span>Rp</span><input id="blAmount" name="amount" type="text" inputmode="numeric" autocomplete="off"></div></div>
+            <div class="field"><label for="blPin">PIN 6 digit</label><input id="blPin" name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="pin-input"></div>
+          </div>
+          <p class="fee-line">Biaya administrasi: <strong class="num">Rp2.500</strong></p>
+          <p class="form-error" id="billError" role="alert" aria-live="polite"></p>
+          <button class="btn btn-primary btn-lg" type="submit">Bayar Tagihan →</button>
+        </form>
+      </div>
+
+      <!-- Tab: QRIS -->
+      <div class="tab-panel" role="tabpanel" id="tab-qris" aria-labelledby="t-qris" hidden>
+        <form class="form-card qris-layout" id="qrisForm" novalidate>
+          <div class="qris-view" aria-hidden="true">
+            <svg viewBox="0 0 160 160" width="100%" height="100%" role="img" aria-label="Simulasi pemindai QRIS">
+              <rect width="160" height="160" rx="16" fill="#3A1229"/>
+              <g fill="#FFF9FC">
+                <rect x="34" y="34" width="30" height="30" rx="3"/><rect x="96" y="34" width="30" height="30" rx="3"/><rect x="34" y="96" width="30" height="30" rx="3"/>
+              </g>
+              <g fill="#3A1229"><rect x="40" y="40" width="18" height="18" rx="2"/><rect x="102" y="40" width="18" height="18" rx="2"/><rect x="40" y="102" width="18" height="18" rx="2"/></g>
+              <g fill="#FFF9FC"><rect x="46" y="46" width="6" height="6"/><rect x="108" y="46" width="6" height="6"/><rect x="46" y="108" width="6" height="6"/>
+                <rect x="74" y="34" width="8" height="8"/><rect x="74" y="50" width="8" height="8"/><rect x="82" y="42" width="8" height="8"/>
+                <rect x="34" y="74" width="8" height="8"/><rect x="50" y="74" width="8" height="8"/><rect x="74" y="74" width="8" height="8"/><rect x="90" y="74" width="8" height="8"/>
+                <rect x="106" y="82" width="8" height="8"/><rect x="118" y="74" width="8" height="8"/><rect x="74" y="98" width="8" height="8"/>
+                <rect x="90" y="106" width="8" height="8"/><rect x="106" y="98" width="8" height="8"/><rect x="118" y="106" width="8" height="8"/>
+                <rect x="82" y="118" width="8" height="8"/><rect x="98" y="118" width="8" height="8"/><rect x="118" y="118" width="8" height="8"/></g>
+              <g fill="none" stroke="#FAC7E1" stroke-width="4" stroke-linecap="round">
+                <path d="M16 36V20q0-4 4-4h16"/><path d="M144 36V20q0-4-4-4h-16"/><path d="M16 124v16q0 4 4 4h16"/><path d="M144 124v16q0 4-4 4h-16"/>
+              </g>
+            </svg>
+            <span class="qris-scan"></span>
+            <span class="qris-tag">QRIS</span>
+          </div>
+          <div class="qris-fields">
+            <fieldset class="field">
+              <legend>Merchant</legend>
+              <div class="seg seg-wrap" role="group">
+                <button type="button" class="seg-btn is-active" data-merchant="Kantin Politeknik Negeri Sriwijaya" aria-pressed="true">Kantin Politeknik Negeri Sriwijaya</button>
+                <button type="button" class="seg-btn" data-merchant="Kopi Kenangan Palembang" aria-pressed="false">Kopi Kenangan Palembang</button>
+                <button type="button" class="seg-btn" data-merchant="Gramedia" aria-pressed="false">Gramedia</button>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="qrAmount">Nominal pembayaran (maks. Rp10.000.000)</label>
+              <div class="input-prefix"><span>Rp</span><input id="qrAmount" name="amount" type="text" inputmode="numeric" autocomplete="off"></div>
+              <div class="quick" data-quick-target="qrAmount">
+                <button type="button" class="chip num" data-quick="15000">Rp15.000</button>
+                <button type="button" class="chip num" data-quick="25000">Rp25.000</button>
+                <button type="button" class="chip num" data-quick="50000">Rp50.000</button>
+                <button type="button" class="chip num" data-quick="100000">Rp100.000</button>
+              </div>
+            </div>
+            <div class="field"><label for="qrPin">PIN 6 digit</label><input id="qrPin" name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="pin-input"></div>
+            <p class="fee-line">Biaya administrasi: <strong class="num">Rp0</strong></p>
+            <p class="form-error" id="qrisError" role="alert" aria-live="polite"></p>
+            <button class="btn btn-primary btn-lg" type="submit">Bayar dengan QRIS →</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab: Top-up -->
+      <div class="tab-panel" role="tabpanel" id="tab-topup" aria-labelledby="t-topup" hidden>
+        <form class="form-card" id="topupForm" novalidate>
+          <fieldset class="field">
+            <legend>E-wallet</legend>
+            <div class="seg seg-wrap" role="group">
+              <button type="button" class="seg-btn is-active" data-wallet="GoPay" aria-pressed="true">GoPay</button>
+              <button type="button" class="seg-btn" data-wallet="OVO" aria-pressed="false">OVO</button>
+              <button type="button" class="seg-btn" data-wallet="DANA" aria-pressed="false">DANA</button>
+              <button type="button" class="seg-btn" data-wallet="ShopeePay" aria-pressed="false">ShopeePay</button>
+            </div>
+          </fieldset>
+          <div class="form-grid">
+            <div class="field"><label for="tpPhone">Nomor HP terdaftar di e-wallet</label><input id="tpPhone" name="phone" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="off"></div>
+            <div class="field">
+              <label for="tpAmount">Nominal top-up</label>
+              <div class="input-prefix"><span>Rp</span><input id="tpAmount" name="amount" type="text" inputmode="numeric" autocomplete="off"></div>
+              <div class="quick" data-quick-target="tpAmount">
+                <button type="button" class="chip num" data-quick="20000">Rp20.000</button>
+                <button type="button" class="chip num" data-quick="50000">Rp50.000</button>
+                <button type="button" class="chip num" data-quick="100000">Rp100.000</button>
+                <button type="button" class="chip num" data-quick="200000">Rp200.000</button>
+              </div>
+            </div>
+            <div class="field"><label for="tpPin">PIN 6 digit</label><input id="tpPin" name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="pin-input"></div>
+          </div>
+          <p class="fee-line">Biaya administrasi: <strong class="num">Rp1.000</strong></p>
+          <p class="form-error" id="topupError" role="alert" aria-live="polite"></p>
+          <button class="btn btn-primary btn-lg" type="submit">Top-Up Sekarang →</button>
+        </form>
+      </div>
+
+      <!-- Tab: Teman Cheeko -->
+      <div class="tab-panel" role="tabpanel" id="tab-agent" aria-labelledby="t-agent" hidden>
+        <form class="form-card" id="agentForm" novalidate>
+          <fieldset class="field">
+            <legend>Layanan</legend>
+            <div class="seg" role="group">
+              <button type="button" class="seg-btn is-active" data-agent-mode="withdraw" aria-pressed="true">Tarik Tunai Tanpa Kartu</button>
+              <button type="button" class="seg-btn" data-agent-mode="deposit" aria-pressed="false">Setor Tunai Agen</button>
+            </div>
+          </fieldset>
+
+          <div class="agent-info">
+            <p><svg width="18" height="18" aria-hidden="true"><use href="#i-info"/></svg> Kanal lain: <strong>Loket Teller</strong> setor tunai Rp0. <strong>ATM GPN / ATM Bersama / PRIMA</strong> tarik tunai Rp7.500 per transaksi, limit Rp10.000.000 per hari.</p>
+          </div>
+
+          <fieldset class="field">
+            <legend>Pilih gerai terdekat</legend>
+            <div class="agent-list" id="agentList" role="radiogroup" aria-label="Gerai terdekat">
+              <label class="agent-card" data-agent-id="AG-01">
+                <input type="radio" name="agentId" value="AG-01" checked>
+                <span class="agent-body"><strong>Warung Mbak Sri – Bukit Besar</strong><span class="agent-meta">Agen Teman Cheeko · 350 m · Tarik Rp2.000 · Setor Rp1.500</span><span class="agent-meter">Kas <span class="num" data-agent-kas>Rp5.000.000</span> · Float <span class="num" data-agent-float>Rp8.000.000</span></span><span class="status-chip is-aktif" data-agent-status>Kas Tersedia</span></span>
+              </label>
+              <label class="agent-card" data-agent-id="AG-02">
+                <input type="radio" name="agentId" value="AG-02">
+                <span class="agent-body"><strong>Kantin Kampus Polsri</strong><span class="agent-meta">Agen Teman Cheeko · 900 m · Tarik Rp2.000 · Setor Rp1.500</span><span class="agent-meter">Kas <span class="num" data-agent-kas>Rp3.000.000</span> · Float <span class="num" data-agent-float>Rp4.000.000</span></span><span class="status-chip is-aktif" data-agent-status>Kas Tersedia</span></span>
+              </label>
+              <label class="agent-card" data-agent-id="AG-03">
+                <input type="radio" name="agentId" value="AG-03">
+                <span class="agent-body"><strong>Kedai Kopi Abusamah</strong><span class="agent-meta">Agen Teman Cheeko · 1,4 km · Tarik Rp2.000 · Setor Rp1.500</span><span class="agent-meter">Kas <span class="num" data-agent-kas>Rp1.500.000</span> · Float <span class="num" data-agent-float>Rp3.000.000</span></span><span class="status-chip is-menunggu" data-agent-status>Kas Terbatas</span></span>
+              </label>
+              <label class="agent-card" data-agent-id="AG-04">
+                <input type="radio" name="agentId" value="AG-04">
+                <span class="agent-body"><strong>Toko Kelontong Sejahtera</strong><span class="agent-meta">Agen Teman Cheeko · 2,1 km · Tarik Rp2.000 · Setor Rp1.500</span><span class="agent-meter">Kas <span class="num" data-agent-kas>Rp800.000</span> · Float <span class="num" data-agent-float>Rp2.000.000</span></span><span class="status-chip is-menunggu" data-agent-status>Kas Terbatas</span></span>
+              </label>
+              <label class="agent-card" data-agent-id="AG-05">
+                <input type="radio" name="agentId" value="AG-05">
+                <span class="agent-body"><strong>Indomaret (gerai ritel mitra)</strong><span class="agent-meta">Gerai ritel · 600 m · Tarik Rp3.500 · Setor Rp3.500 · maks. Rp1.000.000</span><span class="agent-meter">Kas <span class="num" data-agent-kas>Rp4.000.000</span> · Float <span class="num" data-agent-float>Rp4.000.000</span></span><span class="status-chip is-aktif" data-agent-status>Kas Tersedia</span></span>
+              </label>
+              <label class="agent-card" data-agent-id="AG-06">
+                <input type="radio" name="agentId" value="AG-06">
+                <span class="agent-body"><strong>Alfamart / Alfamidi (gerai ritel mitra)</strong><span class="agent-meta">Gerai ritel · 1,1 km · Tarik Rp3.500 · Setor Rp3.500 · maks. Rp1.000.000</span><span class="agent-meter">Kas <span class="num" data-agent-kas>Rp4.000.000</span> · Float <span class="num" data-agent-float>Rp4.000.000</span></span><span class="status-chip is-aktif" data-agent-status>Kas Tersedia</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="agAmount">Nominal</label>
+              <div class="input-prefix"><span>Rp</span><input id="agAmount" name="amount" type="text" inputmode="numeric" autocomplete="off"></div>
+              <div class="quick" data-quick-target="agAmount">
+                <button type="button" class="chip num" data-quick="100000">Rp100.000</button>
+                <button type="button" class="chip num" data-quick="250000">Rp250.000</button>
+                <button type="button" class="chip num" data-quick="500000">Rp500.000</button>
+                <button type="button" class="chip num" data-quick="1000000">Rp1.000.000</button>
+              </div>
+            </div>
+            <div class="field"><label for="agPin">PIN 6 digit</label><input id="agPin" name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="pin-input"></div>
+          </div>
+          <p class="fee-line">Biaya layanan: <strong class="num" id="agentFee">Rp2.000</strong></p>
+          <p class="form-error" id="agentError" role="alert" aria-live="polite"></p>
+          <button class="btn btn-primary btn-lg" type="submit">Terbitkan Kode Token →</button>
+        </form>
+
+        <div class="token-card" id="agentTokenCard" hidden>
+          <h3 id="agentTokenTitle">Kode token tarik tunai</h3>
+          <p class="token-code num" id="agentTokenCode" aria-label="Kode token">------</p>
+          <div class="token-qr" id="agentTokenQr"></div>
+          <p class="token-timer num" id="agentTokenTimer" aria-live="off">15:00</p>
+          <div class="token-bar" id="agentTokenBar"><span style="width:100%"></span></div>
+          <p class="hint" id="agentTokenInfo">Tunjukkan kode ini ke gerai. QR simulasi, tidak dapat dipindai.</p>
+          <div class="card-actions">
+            <button class="btn btn-ghost" type="button" id="agentSimConfirm">[Simulasi Agen] Tunaikan Token</button>
+            <button class="btn btn-ghost" type="button" id="agentCancel">Batalkan Token</button>
+          </div>
+        </div>
+
+        <article class="agent-partner">
+          <svg width="34" height="34" aria-hidden="true"><use href="#i-store"/></svg>
+          <div>
+            <h3>Punya warung atau toko? Jadilah Teman Cheeko</h3>
+            <p>Buka Cheeko BizGiro untuk kas usaha Anda, lalu bergabung menjadi agen dan dapatkan komisi dari setiap tarik dan setor tunai.</p>
+          </div>
+          <a class="btn btn-primary" id="agentPartnerCta" href="#daftar" data-open-account="bizgiro">Buka Cheeko BizGiro →</a>
+        </article>
+      </div>
+
+      <!-- Tab: Simpanan & Deposito -->
+      <div class="tab-panel" role="tabpanel" id="tab-savings" aria-labelledby="t-savings" hidden>
+        <div class="split">
+          <form class="form-card" id="moveForm" novalidate>
+            <h3>Pindah Buku antar rekening sendiri</h3>
+            <p class="hint">Cheeko GoalSaver hanya bisa dicairkan lewat Pindah Buku ke Cheeko Daily. Pindah Buku tidak masuk hitungan limit transfer harian.</p>
+            <div class="form-grid">
+              <div class="field"><label for="mvFrom">Dari rekening</label><input id="mvFrom" type="text" readonly></div>
+              <div class="field"><label for="mvTo">Ke rekening</label><select id="mvTo" name="to"></select></div>
+              <div class="field"><label for="mvAmount">Nominal</label><div class="input-prefix"><span>Rp</span><input id="mvAmount" name="amount" type="text" inputmode="numeric" autocomplete="off"></div></div>
+              <div class="field"><label for="mvPin">PIN 6 digit</label><input id="mvPin" name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="pin-input"></div>
+            </div>
+            <p class="form-error" id="moveError" role="alert" aria-live="polite"></p>
+            <button class="btn btn-primary btn-lg" type="submit">Pindahkan Dana →</button>
+          </form>
+
+          <form class="form-card" id="vaultFundForm" novalidate>
+            <h3>Danai Cheeko Vault dari Cheeko Daily</h3>
+            <p class="hint">Pilih rekening Vault yang belum ditempatkan, lalu debit dari Cheeko Daily. Penempatan minimal Rp1.000.000 dan hanya dilakukan sekali per rekening Vault.</p>
+            <div class="form-grid">
+              <div class="field"><label for="vfVault">Rekening Vault</label><select id="vfVault" name="vault"></select></div>
+              <div class="field"><label for="vfAmount">Nominal penempatan</label><div class="input-prefix"><span>Rp</span><input id="vfAmount" name="amount" type="text" inputmode="numeric" autocomplete="off"></div></div>
+              <div class="field"><label for="vfPin">PIN 6 digit</label><input id="vfPin" name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="pin-input"></div>
+            </div>
+            <p class="form-error" id="vaultFundError" role="alert" aria-live="polite"></p>
+            <button class="btn btn-primary btn-lg" type="submit">Tempatkan Deposito →</button>
+          </form>
+        </div>
+        <h3 class="sub-title">Deposito Cheeko Vault Anda</h3>
+        <div class="card-list" id="vaultList"></div>
+        <h3 class="sub-title">Target tabungan Cheeko GoalSaver</h3>
+        <div class="card-list" id="goalList"></div>
+      </div>
+
+      <!-- Tab: Kredit & Cicilan -->
+      <div class="tab-panel" role="tabpanel" id="tab-loan" aria-labelledby="t-loan" hidden>
+        <h3 class="sub-title">Pengajuan dan pinjaman Anda</h3>
+        <div class="card-list" id="loanList"></div>
+        <button class="btn btn-primary" type="button" id="loanContinue" data-loan-continue hidden>Lengkapi Data →</button>
+        <div class="split">
+          <div class="form-card">
+            <h3>Jadwal angsuran</h3>
+            <div class="table-wrap">
+              <table class="schedule-table" id="loanSchedule">
+                <caption class="sr-only">Jadwal angsuran pinjaman</caption>
+                <thead><tr><th scope="col">Ke</th><th scope="col">Jatuh tempo</th><th scope="col">Angsuran</th><th scope="col">Status</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="fee-line">Sisa tagihan pokok dan bunga: <strong class="num" id="loanOutstanding">Rp0</strong></p>
+            <p class="fee-line late-fee">Denda keterlambatan berjalan (0,2% per hari): <strong class="num" id="loanLateFee">Rp0</strong></p>
+          </div>
+          <form class="form-card" id="loanPayForm" novalidate>
+            <h3>Bayar cicilan</h3>
+            <div class="form-grid">
+              <div class="field"><label for="lnInstallment">Angsuran yang dibayar</label><select id="lnInstallment" name="installment"></select></div>
+              <div class="field"><label for="lnTotal">Total bayar (angsuran + denda)</label><input id="lnTotal" type="text" readonly value="Rp0"></div>
+              <div class="field"><label for="lnPin">PIN 6 digit</label><input id="lnPin" name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="pin-input"></div>
+            </div>
+            <p class="hint">Dibayar dari rekening aktif yang dipilih (Cheeko Daily atau BizGiro).</p>
+            <p class="form-error" id="loanPayError" role="alert" aria-live="polite"></p>
+            <button class="btn btn-primary btn-lg" type="submit">Bayar Cicilan →</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tab: Riwayat -->
+      <div class="tab-panel" role="tabpanel" id="tab-history" aria-labelledby="t-history" hidden>
+        <div class="history">
+          <p class="hint" id="histScope">Rekening: -</p>
+          <div class="history-sum">
+            <div><span>Total uang masuk</span><strong class="num in" id="sumIn">Rp0</strong></div>
+            <div><span>Total uang keluar</span><strong class="num out" id="sumOut">Rp0</strong></div>
+          </div>
+          <div class="history-bar">
+            <div class="seg" role="group" aria-label="Filter mutasi">
+              <button type="button" class="seg-btn is-active" data-filter="all" aria-pressed="true">Semua</button>
+              <button type="button" class="seg-btn" data-filter="in" aria-pressed="false">Uang Masuk</button>
+              <button type="button" class="seg-btn" data-filter="out" aria-pressed="false">Uang Keluar</button>
+            </div>
+            <button class="btn btn-ghost" type="button" id="printStatement"><svg width="18" height="18" aria-hidden="true"><use href="#i-printer"/></svg> Cetak / Unduh e-Statement</button>
+          </div>
+          <ul class="mutasi" id="mutasiList" aria-live="polite"></ul>
+        </div>
+      </div>
+
+      <!-- Tab: Profil & Keamanan -->
+      <div class="tab-panel" role="tabpanel" id="tab-security" aria-labelledby="t-security" hidden>
+        <div class="split">
+          <div class="form-card">
+            <h3>Profil nasabah</h3>
+            <dl class="profile-grid">
+              <div><dt>Nama</dt><dd id="profName">-</dd></div>
+              <div><dt>NIK</dt><dd class="num" id="profNik">-</dd></div>
+              <div><dt>Nomor HP</dt><dd class="num" id="profPhone">-</dd></div>
+              <div><dt>Email</dt><dd id="profEmail">-</dd></div>
+              <div><dt>Status akun</dt><dd><span class="status-chip is-aktif" id="profStatus">Aktif</span></dd></div>
+              <div><dt>Nasabah sejak</dt><dd class="num" id="profSince">-</dd></div>
+            </dl>
+            <p class="hint" id="sessionInfo">Sesi berakhir otomatis setelah 15 menit tanpa aktivitas.</p>
+          </div>
+          <form class="form-card" id="pinChangeForm" novalidate>
+            <h3>Ganti PIN 6 digit</h3>
+            <div class="form-grid">
+              <div class="field"><label for="pcOld">PIN lama</label><input id="pcOld" name="oldPin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" class="pin-input"></div>
+              <div class="field"><label for="pcNew">PIN baru</label><input id="pcNew" name="newPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" class="pin-input"></div>
+              <div class="field"><label for="pcNew2">Ulangi PIN baru</label><input id="pcNew2" name="newPin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" class="pin-input"></div>
+            </div>
+            <p class="hint">PIN baru tidak boleh sama dengan PIN lama, angka kembar, atau berurutan. Salah memasukkan PIN 3 kali mengunci perangkat 60 detik.</p>
+            <p class="form-error" id="pcError" role="alert" aria-live="polite"></p>
+            <button class="btn btn-primary btn-lg" type="submit">Simpan PIN Baru →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     VIEW 8: LEGAL
+     ===================================================== -->
+<section class="view" data-view="legal" aria-labelledby="h-legal">
+  <div class="page-head">
+    <div class="container">
+      <h1 id="h-legal">Hukum & legalitas</h1>
+      <p class="lead">Ketentuan layanan, pelindungan data, kepatuhan regulasi, dan jalur pengaduan Cheeko Bank. Konten disederhanakan untuk simulasi akademik dan bukan nasihat hukum.</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="legal-layout">
+      <div class="legal-tabs" id="legalTabs" role="tablist" aria-label="Bagian hukum" aria-orientation="vertical">
+        <button class="admin-tab is-active" role="tab" id="lt-terms" data-ltab="terms" aria-selected="true" aria-controls="ltab-terms">Syarat & Ketentuan</button>
+        <button class="admin-tab" role="tab" id="lt-privacy" data-ltab="privacy" aria-selected="false" aria-controls="ltab-privacy" tabindex="-1">Kebijakan Privasi</button>
+        <button class="admin-tab" role="tab" id="lt-compliance" data-ltab="compliance" aria-selected="false" aria-controls="ltab-compliance" tabindex="-1">Kepatuhan Regulasi</button>
+        <button class="admin-tab" role="tab" id="lt-contact" data-ltab="contact" aria-selected="false" aria-controls="ltab-contact" tabindex="-1">Hubungi Kami & Pengaduan</button>
+      </div>
+
+      <div class="legal-panels">
+        <!-- Syarat & Ketentuan -->
+        <div class="legal-panel is-active" role="tabpanel" id="ltab-terms" aria-labelledby="lt-terms">
+          <aside class="legal-summary">
+            <h3>Intisari</h3>
+            <ul>
+              <li>Akun baru berstatus Menunggu dengan saldo Rp0 sampai diaktifkan Customer Service.</li>
+              <li>Anda bertanggung jawab menjaga PIN. Cheeko tidak pernah meminta PIN atau OTP.</li>
+              <li>Bunga simpanan dikenai PPh Final 20% bila portofolio di atas Rp7.500.000.</li>
+            </ul>
+          </aside>
+          <h2>Syarat & Ketentuan</h2>
+          <ol class="pasal-list">
+            <li><strong>Definisi.</strong> "Bank" adalah PT Bank Cheeko Digital Indonesia. "Nasabah" adalah perorangan WNI yang membuka rekening. "Cheeko Lantam" adalah layanan digital Bank.</li>
+            <li><strong>Pembukaan rekening dan e-KYC.</strong> Nasabah wajib memberikan data benar dan lengkap serta lulus verifikasi e-KYC. Bank dapat menolak pendaftaran yang datanya tidak memenuhi ketentuan.</li>
+            <li><strong>Status akun.</strong> Status terdiri atas Menunggu, Aktif, dan Diblokir. Akun Menunggu dan Diblokir tidak dapat melakukan transaksi keluar maupun menerima dana.</li>
+            <li><strong>Biaya dan limit.</strong> Biaya dan batas transaksi mengikuti tabel pada halaman Simpanan dan RIPLAY masing-masing produk, termasuk BI-FAST flat Rp2.500 per transaksi.</li>
+            <li><strong>Keamanan PIN.</strong> Salah memasukkan PIN atau passcode 3 kali berturut-turut mengunci perangkat 60 detik. Sesi berakhir otomatis setelah 15 menit tanpa aktivitas.</li>
+            <li><strong>Transaksi.</strong> Transaksi yang sudah berhasil tidak dapat dibatalkan sepihak. Bank mencegah pemrosesan ganda atas satu perintah yang sama.</li>
+            <li><strong>Pajak bunga.</strong> Bunga, jasa giro, dan bunga deposito dikenai PPh Final 20% bila total portofolio simpanan Nasabah lebih dari Rp7.500.000.</li>
+            <li><strong>Layanan tunai.</strong> Setor tunai di loket Teller dikenai Rp0. Tarik dan setor tunai lewat agen dan gerai ritel mitra, serta tarik tunai di ATM, dikenai biaya sesuai tabel kanal tunai.</li>
+            <li><strong>Kredit.</strong> Persetujuan kredit mengikuti analisis 6C dan DSR. Provisi dipotong dari plafon saat pencairan. Keterlambatan dikenai denda 0,2% per hari dari angsuran tertunggak.</li>
+            <li><strong>Penutupan dan pemblokiran.</strong> Bank dapat memblokir akun bila ada indikasi pelanggaran, penipuan, atau permintaan otoritas yang berwenang.</li>
+            <li><strong>Perubahan ketentuan.</strong> Bank dapat mengubah ketentuan dengan pemberitahuan wajar. Hukum yang berlaku adalah hukum Republik Indonesia.</li>
+          </ol>
+        </div>
+
+        <!-- Privasi -->
+        <div class="legal-panel" role="tabpanel" id="ltab-privacy" aria-labelledby="lt-privacy" hidden>
+          <aside class="legal-summary">
+            <h3>Intisari</h3>
+            <ul>
+              <li>Data hanya disimpan di perangkat Anda (localStorage), tidak dikirim ke server.</li>
+              <li>Anda berhak mengakses, memperbaiki, dan menghapus data Anda.</li>
+              <li>Persetujuan Anda diminta secara eksplisit saat pendaftaran.</li>
+            </ul>
+          </aside>
+          <h2>Kebijakan Privasi (UU PDP No. 27/2022)</h2>
+          <ol class="pasal-list">
+            <li><strong>Data yang diproses.</strong> Nama, NIK, nomor HP, email, pekerjaan, alamat, tujuan pembukaan rekening, sumber dana, data transaksi, dan data keamanan (PIN pada prototipe ini tersimpan sebagai teks biasa untuk simulasi).</li>
+            <li><strong>Dasar dan tujuan pemrosesan.</strong> Persetujuan Nasabah dan pemenuhan kewajiban hukum, untuk membuka rekening, memverifikasi identitas, memproses transaksi, dan memenuhi kewajiban APU-PPT.</li>
+            <li><strong>Hak subjek data.</strong> Mengakses, memperbaiki, menghapus, membatasi pemrosesan, dan menarik persetujuan sesuai UU Pelindungan Data Pribadi.</li>
+            <li><strong>Penyimpanan.</strong> Seluruh data simulasi tersimpan lokal di browser perangkat. Tidak ada transfer data ke pihak ketiga.</li>
+            <li><strong>Retensi dan penghapusan.</strong> Data dapat dihapus lewat fitur Reset Pabrik di Portal Pegawai atau dengan menghapus data situs di browser.</li>
+            <li><strong>Keamanan.</strong> Sesi idle 15 menit, kunci perangkat 60 detik, dan pencatatan audit atas setiap aksi penting.</li>
+          </ol>
+        </div>
+
+        <!-- Kepatuhan -->
+        <div class="legal-panel" role="tabpanel" id="ltab-compliance" aria-labelledby="lt-compliance" hidden>
+          <aside class="legal-summary">
+            <h3>Intisari</h3>
+            <ul>
+              <li>Cheeko Bank dirancang mengikuti prinsip regulasi sektor jasa keuangan Indonesia.</li>
+              <li>Dana dijamin LPS sampai Rp2 Miliar per nasabah per bank.</li>
+              <li>Cheeko Bank adalah bank fiktif untuk pembelajaran, bukan lembaga keuangan berizin.</li>
+            </ul>
+          </aside>
+          <h2>Kepatuhan Regulasi</h2>
+          <div class="reg-list">
+            <article class="reg-card"><h3>UU No. 4 Tahun 2023 (P2SK)</h3><p>Pengembangan dan penguatan sektor keuangan. <em>Kaitan:</em> kerangka umum penyelenggaraan bank dan pelindungan konsumen.</p></article>
+            <article class="reg-card"><h3>POJK No. 8 Tahun 2023</h3><p>Penerapan program APU, PPT, dan PPPSPM di sektor jasa keuangan. <em>Kaitan:</em> data CDD, sumber dana, dan pencatatan penyetor pada setor tunai Teller.</p></article>
+            <article class="reg-card"><h3>POJK No. 22 Tahun 2023</h3><p>Pelindungan konsumen dan masyarakat di sektor jasa keuangan. <em>Kaitan:</em> RIPLAY, transparansi biaya, dan penanganan pengaduan.</p></article>
+            <article class="reg-card"><h3>POJK No. 1/POJK.03/2022</h3><p>Layanan keuangan tanpa kantor dalam rangka keuangan inklusif (Laku Pandai). <em>Kaitan:</em> layanan agen Teman Cheeko untuk tarik dan setor tunai.</p></article>
+            <article class="reg-card"><h3>UU No. 27 Tahun 2022 (PDP)</h3><p>Pelindungan data pribadi. <em>Kaitan:</em> persetujuan eksplisit, hak subjek data, dan penyimpanan lokal.</p></article>
+            <article class="reg-card"><h3>UU No. 24 Tahun 2004 (LPS)</h3><p>Lembaga Penjamin Simpanan. <em>Kaitan:</em> dana dijamin sampai Rp2 Miliar per nasabah per bank sesuai ketentuan penjaminan.</p></article>
+            <article class="reg-card"><h3>UU HPP, Pasal 4 ayat (2) UU PPh, dan PP No. 131 Tahun 2000</h3><p>Pajak penghasilan final atas bunga simpanan. <em>Kaitan:</em> PPh Final 20% bila portofolio di atas Rp7.500.000, bebas bila Rp7.500.000 ke bawah.</p></article>
+            <article class="reg-card"><h3>Ketentuan Bank Indonesia</h3><p>BI-FAST, QRIS, dan jaringan GPN. <em>Kaitan:</em> transfer antarbank, pembayaran QRIS, dan ATM GPN / ATM Bersama / PRIMA (tarik tunai Rp7.500 per transaksi, limit Rp10.000.000 per hari).</p></article>
+          </div>
+          <p class="hint">Konten disederhanakan untuk simulasi akademik dan bukan nasihat hukum. Rujuk sumber resmi OJK, BI, LPS, dan peraturan perundang-undangan untuk teks lengkapnya.</p>
+        </div>
+
+        <!-- Kontak & Pengaduan -->
+        <div class="legal-panel" role="tabpanel" id="ltab-contact" aria-labelledby="lt-contact" hidden>
+          <aside class="legal-summary">
+            <h3>Intisari</h3>
+            <ul>
+              <li>Lantam Care siaga 24 jam, 7 hari seminggu di 1500-824.</li>
+              <li>Pengaduan lewat formulir di bawah menghasilkan tiket PGD-XXXX untuk Customer Service.</li>
+              <li>Kanal tunai: Loket Teller Rp0, agen dan ritel mitra, ATM Rp7.500.</li>
+            </ul>
+          </aside>
+          <h2>Hubungi kami & pengaduan</h2>
+          <ul class="care-list">
+            <li><strong>Telepon Lantam Care</strong><span class="num">1500-824 (24/7)</span></li>
+            <li><strong>Email</strong><span>care@cheekobank.example</span></li>
+            <li><strong>Kanal tunai</strong><span>Loket Teller (setor Rp0) · Agen Teman Cheeko dan gerai ritel mitra · ATM GPN / ATM Bersama / PRIMA (Rp7.500 per transaksi, limit Rp10.000.000 per hari)</span></li>
+          </ul>
+          <form class="form-card" id="complaintForm" novalidate>
+            <h3>Kirim pengaduan</h3>
+            <div class="form-grid">
+              <div class="field"><label for="cmpName">Nama</label><input id="cmpName" name="name" type="text" autocomplete="name"></div>
+              <div class="field"><label for="cmpContact">Nomor HP atau email</label><input id="cmpContact" name="contact" type="text" autocomplete="off"></div>
+              <div class="field">
+                <label for="cmpCategory">Kategori</label>
+                <select id="cmpCategory" name="category">
+                  <option value="">Pilih kategori</option>
+                  <option>Transaksi</option>
+                  <option>Status akun</option>
+                  <option>Kartu atau PIN</option>
+                  <option>Kredit</option>
+                  <option>Layanan agen</option>
+                  <option>Lainnya</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label for="cmpMessage">Uraikan masalah Anda</label><textarea id="cmpMessage" name="message" rows="4" maxlength="600"></textarea></div>
+            <p class="form-error" id="cmpError" role="alert" aria-live="polite"></p>
+            <p class="calc-note" id="cmpResult" aria-live="polite" hidden></p>
+            <button class="btn btn-primary btn-lg" type="submit">Kirim Pengaduan →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="admin" aria-labelledby="h-admin">
+  <div class="page-head page-head-compact">
+    <div class="container">
+      <h1 id="h-admin">Portal Pegawai Cheeko</h1>
+      <p class="lead">Ruang kerja petugas untuk role play. Pilih peran aktif, lalu kerjakan tugas sesuai peran: verifikasi nasabah, setor tunai, kontrol waktu, atau analisis kredit.</p>
+    </div>
+  </div>
+
+  <div class="container section admin-section">
+
+    <!-- Login petugas -->
+    <form class="form-card login-card" id="adminLogin" novalidate>
+      <svg width="56" height="56" aria-hidden="true"><use href="#i-hamster"/></svg>
+      <h2>Masuk petugas</h2>
+      <div class="form-grid">
+        <div class="field"><label for="adminPass">Passcode petugas</label><input id="adminPass" name="adminPass" type="password" autocomplete="off" class="pin-input"></div>
+        <div class="field">
+          <label for="loginRole">Peran awal</label>
+          <select id="loginRole" name="loginRole">
+            <option>Customer Service</option>
+            <option>Teller</option>
+            <option value="Digital Banking Officer">Digital Banking Officer (khusus pengajar)</option>
+            <option>Analis Kredit</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint" id="adminHint">Ini akun simulasi. Pilih peran, lalu masukkan passcode peran itu.</p>
+      <div id="adminDemo" class="calc-note" hidden>
+        <strong>Akun simulasi petugas</strong> (klik peran untuk mengisi otomatis):
+        <ul id="adminDemoList"></ul>
+      </div>
+      <p class="form-error" id="adminLoginError" role="alert" aria-live="polite"></p>
+      <button class="btn btn-primary btn-lg" type="submit" id="adminLoginBtn">Masuk ke Portal →</button>
+    </form>
+
+    <!-- Aplikasi petugas -->
+    <div class="admin-shell" id="adminApp" hidden>
+      <div class="admin-head">
+        <div class="admin-head-left">
+          <span class="role-chip" id="roleBadge">Customer Service</span>
+          <label class="sr-only" for="roleSelect">Peran aktif</label>
+          <select id="roleSelect">
+            <option>Customer Service</option>
+            <option>Teller</option>
+            <option value="Digital Banking Officer">Digital Banking Officer (khusus pengajar)</option>
+            <option>Analis Kredit</option>
+          </select>
+        </div>
+        <div class="admin-head-right">
+          <span class="sim-pill" title="Tanggal simulasi"><svg width="18" height="18" aria-hidden="true"><use href="#i-clock"/></svg> <span class="num" id="adminSimDate">-</span></span>
+          <span class="session-timer"><svg width="18" height="18" aria-hidden="true"><use href="#i-lock"/></svg><span class="sr-only">Sisa sesi</span><span class="num" id="adminSessionTimer">15:00</span></span>
+          <button class="btn btn-ghost" type="button" data-open-summary>Rangkuman Sesi</button>
+          <button class="btn btn-ghost" type="button" id="adminLogoutBtn">Keluar</button>
+        </div>
+      </div>
+
+      <div class="admin-layout">
+        <div class="admin-tabs" id="adminTabs" role="tablist" aria-label="Menu portal pegawai" aria-orientation="vertical">
+          <button class="admin-tab" role="tab" id="at-queue" data-atab="queue" aria-selected="false" aria-controls="atab-queue" tabindex="-1">Antrean Layanan</button>
+          <button class="admin-tab" role="tab" id="at-sim" data-atab="sim" aria-selected="false" aria-controls="atab-sim" tabindex="-1">Panel Simulasi</button>
+          <button class="admin-tab is-active" role="tab" id="at-customers" data-atab="customers" aria-selected="true" aria-controls="atab-customers">Manajemen Nasabah</button>
+          <button class="admin-tab" role="tab" id="at-complaints" data-atab="complaints" aria-selected="false" aria-controls="atab-complaints" tabindex="-1">Pengaduan</button>
+          <button class="admin-tab" role="tab" id="at-teller" data-atab="teller" aria-selected="false" aria-controls="atab-teller" tabindex="-1">Loket Teller</button>
+          <button class="admin-tab" role="tab" id="at-agents" data-atab="agents" aria-selected="false" aria-controls="atab-agents" tabindex="-1">Monitor Agen</button>
+          <button class="admin-tab" role="tab" id="at-timemachine" data-atab="timemachine" aria-selected="false" aria-controls="atab-timemachine" tabindex="-1">Kontrol Waktu</button>
+          <button class="admin-tab" role="tab" id="at-credit" data-atab="credit" aria-selected="false" aria-controls="atab-credit" tabindex="-1">Workbench Kredit</button>
+          <button class="admin-tab" role="tab" id="at-audit" data-atab="audit" aria-selected="false" aria-controls="atab-audit" tabindex="-1">Audit Log</button>
+          <button class="admin-tab" role="tab" id="at-backup" data-atab="backup" aria-selected="false" aria-controls="atab-backup" tabindex="-1">Cadangan Data</button>
+        </div>
+
+        <div class="admin-panels">
+
+          <!-- CS: nasabah -->
+          <!-- Antrean layanan Customer Service: nomor terkecil dilayani lebih dulu -->
+          <div class="admin-panel" role="tabpanel" id="atab-queue" aria-labelledby="at-queue" hidden>
+            <h2>Antrean layanan</h2>
+            <p class="hint">Setiap nasabah yang mendaftar atau mengajukan pengaduan mendapat nomor antrean. Customer Service 1 dan 2 melayani nomor terkecil yang belum dipanggil, jadi yang datang lebih dulu dilayani lebih dulu.</p>
+            <div class="form-foot">
+              <button class="btn btn-primary btn-lg" type="button" id="queueNextBtn">Panggil nomor berikutnya →</button>
+              <button class="btn btn-ghost" type="button" id="queueResetBtn">Mulai nomor dari 1</button>
+            </div>
+            <h3 class="sub-title">Sedang menunggu dan dilayani</h3>
+            <ul class="card-list" id="queueList"><li class="item-card"><p>Belum ada antrean.</p></li></ul>
+            <h3 class="sub-title">Selesai dilayani</h3>
+            <ul class="card-list" id="queueDone"><li class="item-card"><p>Belum ada.</p></li></ul>
+          </div>
+
+          <!-- Panel Simulasi: pembuat skenario dengan nama nasabah opsional -->
+          <div class="admin-panel" role="tabpanel" id="atab-sim" aria-labelledby="at-sim" hidden>
+            <h2>Panel simulasi</h2>
+            <p class="hint">Klik untuk membuat data latihan sesuai peran Anda. Isi nama nasabah bila ingin menentukan sendiri; kosongkan kolom nama agar dibuat otomatis. NIK dan nomor HP tetap dibuat otomatis.</p>
+
+            <div class="form-card sim-card" data-sim-for="Customer Service">
+              <h3>Customer Service: nasabah baru menunggu verifikasi</h3>
+              <div class="form-grid">
+                <div class="field"><label for="simCsName">Nama nasabah (opsional)</label>
+                  <input id="simCsName" type="text" maxlength="80" autocomplete="off" placeholder="Kosongkan untuk nama otomatis"></div>
+                <div class="field"><label for="simCsProduct">Produk</label>
+                  <select id="simCsProduct"><option value="daily">Cheeko Daily</option><option value="goalsaver">Cheeko GoalSaver</option><option value="bizgiro">Cheeko BizGiro</option><option value="vault">Cheeko Vault</option></select></div>
+              </div>
+              <button class="btn btn-primary" type="button" data-sim="cs-customer">Buat nasabah baru</button>
+              <div class="field">
+                <label for="simQueue4Names">Nama untuk 4 antrean (opsional)</label>
+                <input id="simQueue4Names" type="text" maxlength="320" autocomplete="off" placeholder="Nama 1, Nama 2, Nama 3, Nama 4">
+                <small class="hint">Urutan nama: 2 nasabah, 1 pengaduan, lalu 1 nasabah. Nama yang dikosongkan dibuat otomatis.</small>
+              </div>
+              <button class="btn btn-ghost" type="button" data-sim="cs-queue4">Buat 4 nomor antrean sekaligus</button>
+            </div>
+
+            <div class="form-card sim-card" data-sim-for="Customer Service">
+              <h3>Customer Service: pengaduan baru</h3>
+              <div class="field"><label for="simComplaintName">Nama pelapor (opsional)</label>
+                <input id="simComplaintName" type="text" maxlength="80" autocomplete="off" placeholder="Kosongkan untuk nama otomatis"></div>
+              <button class="btn btn-primary" type="button" data-sim="cs-complaint">Buat pengaduan</button>
+            </div>
+
+            <div class="form-card sim-card" data-sim-for="Teller">
+              <h3>Teller: nasabah yang akan menyetor</h3>
+              <div class="form-grid">
+                <div class="field"><label for="simTlName">Nama nasabah (opsional)</label>
+                  <input id="simTlName" type="text" maxlength="80" autocomplete="off" placeholder="Kosongkan untuk nama otomatis"></div>
+                <div class="field"><label for="simTlKind">Jenis antrean</label>
+                  <select id="simTlKind"><option value="awal">Setoran awal nasabah baru (sudah diverifikasi CS)</option><option value="biasa">Setoran biasa nasabah aktif</option></select></div>
+                <div class="field"><label for="simTlProduct">Rekening tujuan</label>
+                  <select id="simTlProduct"><option value="daily">Cheeko Daily</option><option value="goalsaver">Cheeko GoalSaver</option><option value="bizgiro">Cheeko BizGiro</option></select></div>
+                <div class="field"><label for="simTlAmount">Nominal setoran</label>
+                  <select id="simTlAmount"><option value="500000">Rp500.000</option><option value="2000000">Rp2.000.000</option><option value="5000000" selected>Rp5.000.000</option><option value="20000000">Rp20.000.000</option></select></div>
+              </div>
+              <button class="btn btn-primary" type="button" data-sim="tl-customer">Buat nasabah dan antrean setoran</button>
+            </div>
+
+            <div class="form-card sim-card" data-sim-for="Analis Kredit">
+              <h3>Analis Kredit: pengajuan kredit baru</h3>
+              <div class="form-grid">
+                <div class="field"><label for="simA1Name">Nama nasabah (opsional)</label>
+                  <input id="simA1Name" type="text" maxlength="80" autocomplete="off" placeholder="Kosongkan untuk nama otomatis"></div>
+                <div class="field"><label for="simA1Product">Produk</label>
+                  <select id="simA1Product"><option value="flexicash">Cheeko FlexiCash</option><option value="growumkm">Cheeko GrowUMKM</option></select></div>
+                <div class="field"><label for="simA1Profile">Profil nasabah</label>
+                  <select id="simA1Profile"><option value="layak">Layak (DSR sehat, data lengkap)</option><option value="info">Data kurang (riwayat menunggak, masa kerja singkat)</option><option value="tidak">Belum layak (DSR melebihi batas)</option></select></div>
+              </div>
+              <button class="btn btn-primary" type="button" data-sim="a1-loan">Buat pengajuan</button>
+            </div>
+
+            <div class="form-card sim-card" data-sim-for="Teller">
+              <h3>Teller: pengajuan kredit disetujui, siap dicairkan</h3>
+              <p class="hint">Dibuat lengkap sampai disetujui Analis Kredit. Pencairannya dilakukan Teller di bagian Pencairan kredit.</p>
+              <div class="form-grid">
+                <div class="field"><label for="simA2Name">Nama nasabah (opsional)</label>
+                  <input id="simA2Name" type="text" maxlength="80" autocomplete="off" placeholder="Kosongkan untuk nama otomatis"></div>
+                <div class="field"><label for="simA2Product">Produk</label>
+                  <select id="simA2Product"><option value="flexicash">Cheeko FlexiCash</option><option value="growumkm">Cheeko GrowUMKM</option></select></div>
+              </div>
+              <button class="btn btn-primary" type="button" data-sim="tl-loan">Buat pengajuan disetujui</button>
+            </div>
+
+            <h3 class="sub-title">Skenario yang baru dibuat</h3>
+            <ul class="card-list" id="simLog"><li class="empty-state">Belum ada. Klik salah satu tombol di atas.</li></ul>
+          </div>
+
+          <div class="admin-panel is-active" role="tabpanel" id="atab-customers" aria-labelledby="at-customers">
+            <h2>Manajemen nasabah</h2>
+            <div class="table-tools">
+              <div class="field"><label class="sr-only" for="custSearch">Cari nasabah</label><input id="custSearch" type="search" placeholder="Cari nama, NIK, atau nomor rekening" autocomplete="off"></div>
+              <div class="seg" role="group" aria-label="Filter status">
+                <button type="button" class="seg-btn is-active" data-cfilter="all" aria-pressed="true">Semua</button>
+                <button type="button" class="seg-btn" data-cfilter="Menunggu" aria-pressed="false">Menunggu</button>
+                <button type="button" class="seg-btn" data-cfilter="Menunggu Setoran" aria-pressed="false">Menunggu Setoran</button>
+                <button type="button" class="seg-btn" data-cfilter="Aktif" aria-pressed="false">Aktif</button>
+                <button type="button" class="seg-btn" data-cfilter="Diblokir" aria-pressed="false">Diblokir</button>
+                <button type="button" class="seg-btn" data-cfilter="Ditolak" aria-pressed="false">Ditolak</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption class="sr-only">Daftar nasabah dan status akun</caption>
+                <thead><tr><th scope="col">Nama</th><th scope="col">NIK</th><th scope="col">No. HP</th><th scope="col">Rekening</th><th scope="col">Status</th><th scope="col">Daftar</th><th scope="col">Aksi</th></tr></thead>
+                <tbody id="custTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CS: pengaduan -->
+          <div class="admin-panel" role="tabpanel" id="atab-complaints" aria-labelledby="at-complaints" hidden>
+            <h2>Pengaduan nasabah</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption class="sr-only">Antrian pengaduan nasabah</caption>
+                <thead><tr><th scope="col">Tiket</th><th scope="col">Tanggal</th><th scope="col">Nama</th><th scope="col">Kategori</th><th scope="col">Pesan</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead>
+                <tbody id="cmpTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Teller -->
+          <div class="admin-panel" role="tabpanel" id="atab-teller" aria-labelledby="at-teller" hidden>
+            <h2>Loket Teller</h2>
+            <p class="hint">Setor tunai untuk nasabah Aktif, atau setoran awal untuk nasabah yang sudah diverifikasi CS. Setoran ke rekening Vault yang belum ditempatkan menjadi penempatan awal deposito.</p>
+            <form class="form-card" id="tellerForm" novalidate>
+              <div class="form-grid">
+                <div class="field"><label for="tlAccount">Nomor rekening tujuan</label><input id="tlAccount" name="account" type="text" inputmode="numeric" maxlength="11" autocomplete="off"></div>
+                <div class="field"><label for="tlAmount">Nominal setoran</label><div class="input-prefix"><span>Rp</span><input id="tlAmount" name="amount" type="text" inputmode="numeric" autocomplete="off"></div></div>
+                <div class="field">
+                  <label for="tlIncomeSource">Sumber dana</label>
+                  <select id="tlIncomeSource" name="incomeSource">
+                    <option value="">Pilih sumber dana</option>
+                    <option>Gaji</option>
+                    <option>Hasil usaha</option>
+                    <option>Tabungan pribadi</option>
+                    <option>Uang saku / beasiswa</option>
+                    <option>Lainnya</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="tlDepositor">Penyetor</label>
+                  <select id="tlDepositor" name="depositor">
+                    <option value="self">Nasabah sendiri</option>
+                    <option value="other">Orang lain</option>
+                  </select>
+                </div>
+                <div class="field" id="tlDepositorNameField"><label for="tlDepositorName">Nama penyetor (jika orang lain)</label><input id="tlDepositorName" name="depositorName" type="text" autocomplete="off"></div>
+              </div>
+              <div class="teller-lookup" id="tlLookup" aria-live="polite">Masukkan nomor rekening untuk melihat pemilik dan status.</div>
+              <p class="form-error" id="tlError" role="alert" aria-live="polite"></p>
+              <button class="btn btn-primary btn-lg" type="submit">Terima Setoran Tunai →</button>
+            </form>
+            <h3 class="sub-title">Tarik tunai</h3>
+            <p class="hint">Hanya untuk nasabah Aktif. Teller mencocokkan identitas nasabah dengan dokumen resmi sebelum memproses penarikan. Saldo mengendap tetap ditahan; GoalSaver dan Vault tidak bisa ditarik tunai.</p>
+            <form class="form-card" id="tellerWdForm" novalidate>
+              <div class="form-grid">
+                <div class="field"><label for="twAccount">Nomor rekening</label><input id="twAccount" name="account" type="text" inputmode="numeric" maxlength="11" autocomplete="off"></div>
+                <div class="field"><label for="twAmount">Nominal penarikan</label><div class="input-prefix"><span>Rp</span><input id="twAmount" name="amount" type="text" inputmode="numeric" autocomplete="off"></div></div>
+              </div>
+              <label class="check-line"><input id="twIdentityVerified" name="identityVerified" type="checkbox"> Saya telah mencocokkan identitas nasabah dengan dokumen resmi.</label>
+              <div class="teller-lookup" id="twLookup" aria-live="polite">Masukkan nomor rekening untuk melihat pemilik dan saldo tersedia.</div>
+              <p class="form-error" id="twError" role="alert" aria-live="polite"></p>
+              <button class="btn btn-primary btn-lg" type="submit">Serahkan Uang Tunai →</button>
+            </form>
+            <h3 class="sub-title">Transaksi loket terakhir</h3>
+            <ul class="card-list" id="tlRecent"></ul>
+            <h3 class="sub-title">Pencairan kredit (sudah disetujui Analis Kredit)</h3>
+            <p class="hint">Dana dicairkan Teller ke rekening Cheeko Daily nasabah setelah dipotong provisi.</p>
+            <ul class="card-list" id="tlLoans"><li class="item-card"><p>Belum ada pengajuan yang disetujui.</p></li></ul>
+          </div>
+
+          <!-- DBO: agen -->
+          <div class="admin-panel" role="tabpanel" id="atab-agents" aria-labelledby="at-agents" hidden>
+            <h2>Monitor agen Teman Cheeko</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption class="sr-only">Status kas dan float agen serta gerai ritel mitra</caption>
+                <thead><tr><th scope="col">ID</th><th scope="col">Gerai</th><th scope="col">Kanal</th><th scope="col">Kas</th><th scope="col">Float</th><th scope="col">Status kas</th></tr></thead>
+                <tbody id="agentTable"></tbody>
+              </table>
+            </div>
+            <h3 class="sub-title">Token berjalan dan terbaru</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption class="sr-only">Daftar token tarik dan setor tunai</caption>
+                <thead><tr><th scope="col">Jenis</th><th scope="col">Nasabah</th><th scope="col">Gerai</th><th scope="col">Nominal</th><th scope="col">Kode</th><th scope="col">Status</th></tr></thead>
+                <tbody id="agentTokenTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- DBO: TimeMachine -->
+          <div class="admin-panel" role="tabpanel" id="atab-timemachine" aria-labelledby="at-timemachine" hidden>
+            <h2>Kontrol waktu simulasi</h2>
+            <div class="tm-panel">
+              <p class="tm-day" id="simDayName">-</p>
+              <p class="tm-date num" id="simDateDisplay">-</p>
+              <div class="tm-buttons">
+                <button class="btn" type="button" id="tmDay">+1 Hari</button>
+                <button class="btn" type="button" id="tmMonth">+1 Bulan (Tutup Buku)</button>
+                <button class="btn" type="button" id="tmYear">+1 Tahun</button>
+              </div>
+              <p class="tm-busy" id="tmBusy" role="status" aria-live="polite" hidden>Memproses...</p>
+              <p class="tm-warn"><svg width="18" height="18" aria-hidden="true"><use href="#i-warn"/></svg> Waktu tidak bisa mundur. Ekspor cadangan dulu jika perlu.</p>
+            </div>
+            <div class="tm-result" id="tmResult" aria-live="polite"><p class="hint">Belum ada proses waktu. Tekan salah satu tombol di atas.</p></div>
+            <h3 class="sub-title">Riwayat proses waktu</h3>
+            <ul class="card-list" id="tmHistory"></ul>
+          </div>
+
+          <!-- Analis: workbench -->
+          <div class="admin-panel" role="tabpanel" id="atab-credit" aria-labelledby="at-credit" hidden>
+            <h2>Workbench analis kredit</h2>
+            <div class="wb-layout">
+              <aside class="wb-cases" aria-label="Daftar pengajuan">
+                <div class="field">
+                  <label for="wbFilter">Tampilkan</label>
+                  <select id="wbFilter">
+                    <option value="all">Semua pengajuan</option>
+                    <option>Diajukan</option>
+                    <option>Perlu Informasi Tambahan</option>
+                    <option>Menunggu Keputusan</option>
+                    <option>Disetujui</option>
+                    <option>Dicairkan</option>
+                    <option>Ditolak</option>
+                  </select>
+                </div>
+                <div id="wbList"></div>
+              </aside>
+
+              <div class="wb-detail" id="wbDetail">
+                <p class="empty-state" id="wbEmpty">Pilih satu pengajuan dari daftar di sebelah kiri.</p>
+
+                <div id="wbBody" hidden>
+                  <h3>Ringkasan 6C</h3>
+                  <div class="c6-grid" id="wb6c">
+                    <article class="c-tile" data-c="character"><span class="c-badge" aria-hidden="true">C</span><strong>Character</strong><p data-c-value>-</p></article>
+                    <article class="c-tile" data-c="capacity"><span class="c-badge" aria-hidden="true">C</span><strong>Capacity</strong><p data-c-value>-</p></article>
+                    <article class="c-tile" data-c="capital"><span class="c-badge" aria-hidden="true">C</span><strong>Capital</strong><p data-c-value>-</p></article>
+                    <article class="c-tile" data-c="collateral"><span class="c-badge" aria-hidden="true">C</span><strong>Collateral</strong><p data-c-value>-</p></article>
+                    <article class="c-tile" data-c="condition"><span class="c-badge" aria-hidden="true">C</span><strong>Condition</strong><p data-c-value>-</p></article>
+                    <article class="c-tile" data-c="constraint"><span class="c-badge" aria-hidden="true">C</span><strong>Constraint</strong><p data-c-value>-</p></article>
+                  </div>
+
+                  <h3>Kalkulator otomatis</h3>
+                  <dl class="calc-strip">
+                    <div><dt>Penghasilan bersih</dt><dd class="num" id="wbIncomeNet">Rp0</dd></div>
+                    <div><dt>Angsuran baru per bulan</dt><dd class="num" id="wbInstallment">Rp0</dd></div>
+                    <div><dt>Provisi</dt><dd class="num" id="wbProvisi">Rp0</dd></div>
+                    <div><dt>Dana cair bersih</dt><dd class="num" id="wbNet">Rp0</dd></div>
+                    <div><dt>Rasio agunan</dt><dd class="num" id="wbCollRatio">-</dd></div>
+                  </dl>
+                  <div class="dsr-gauge" id="wbDsrGauge" role="progressbar" aria-label="Debt Service Ratio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="dsr-top">
+                      <strong class="num" id="wbDsr">0%</strong>
+                      <span class="status-chip is-aktif" id="wbDsrBadge">Sehat</span>
+                    </div>
+                    <div class="dsr-track"><span class="dsr-fill" style="width:0%"></span><span class="dsr-mark" style="left:35%"><span class="dsr-mark-label">Batas sehat 35%</span></span></div>
+                    <p class="hint">DSR = (angsuran baru + cicilan lain) ÷ (penghasilan − pengeluaran rutin) × 100%.</p>
+                  </div>
+
+                  <h3>Checklist dokumen</h3>
+                  <div class="doc-list">
+                    <label class="check-line"><input type="checkbox" data-doc="ktp"> e-KTP</label>
+                    <label class="check-line"><input type="checkbox" data-doc="income"> Bukti penghasilan / mutasi rekening</label>
+                    <label class="check-line"><input type="checkbox" data-doc="nib"> NIB / SKU (GrowUMKM)</label>
+                    <label class="check-line"><input type="checkbox" data-doc="collateral"> Dokumen agunan</label>
+                  </div>
+
+                  <div class="field">
+                    <label for="wbNotes">Catatan wawancara dan risiko</label>
+                    <textarea id="wbNotes" rows="4" maxlength="600"></textarea>
+                  </div>
+
+                  <fieldset class="rec-group">
+                    <legend>Rekomendasi awal</legend>
+                    <label class="rec-card"><input type="radio" name="wbRec" value="Layak Dipertimbangkan"><span><strong>Layak Dipertimbangkan</strong><small>Dokumen lengkap, DSR sehat, catatan terisi</small></span></label>
+                    <label class="rec-card"><input type="radio" name="wbRec" value="Perlu Informasi Tambahan"><span><strong>Perlu Informasi Tambahan</strong><small>Data atau dokumen masih kurang</small></span></label>
+                    <label class="rec-card"><input type="radio" name="wbRec" value="Belum Layak"><span><strong>Belum Layak</strong><small>Kapasitas atau risiko belum memenuhi</small></span></label>
+                  </fieldset>
+                  <p class="rec-reason" id="wbRecReason" role="status" aria-live="polite"></p>
+                  <button class="btn btn-ghost btn-lg" type="button" id="wbAutofillBtn">Isi otomatis contoh</button>
+                  <button class="btn btn-primary btn-lg" type="button" id="wbSaveBtn">Simpan Rekomendasi Awal →</button>
+
+                  <div class="review-panel" id="wbReviewPanel" hidden>
+                    <h3>Keputusan Analis Kredit</h3>
+                    <div class="field">
+                      <label for="wbReviewNotes">Catatan keputusan</label>
+                      <textarea id="wbReviewNotes" rows="3" maxlength="600"></textarea>
+                    </div>
+                    <div class="card-actions">
+                      <button class="btn btn-ghost" type="button" id="wbReviewAutofill">Isi catatan contoh</button>
+                      <button class="btn btn-primary" type="button" id="wbApproveBtn">Setujui Pengajuan</button>
+                      <button class="btn btn-ghost" type="button" id="wbRejectBtn">Tolak Pengajuan</button>
+                      <button class="btn btn-ghost" type="button" id="wbReturnBtn">Kembalikan untuk Analisis Ulang</button>
+                    </div>
+                    <p class="rec-reason" id="wbDisburseReason" role="status" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Audit -->
+          <div class="admin-panel" role="tabpanel" id="atab-audit" aria-labelledby="at-audit" hidden>
+            <h2>Audit log</h2>
+            <div class="table-tools">
+              <div class="field"><label class="sr-only" for="auditSearch">Cari log</label><input id="auditSearch" type="search" placeholder="Cari aksi, target, atau rincian" autocomplete="off"></div>
+              <div class="field">
+                <label class="sr-only" for="auditFilter">Filter peran</label>
+                <select id="auditFilter">
+                  <option value="all">Semua peran</option>
+                  <option>Nasabah</option>
+                  <option>Customer Service</option>
+                  <option>Teller</option>
+                  <option value="Digital Banking Officer">Digital Banking Officer (khusus pengajar)</option>
+                  <option>Analis Kredit</option>
+                  <option>Sistem</option>
+                </select>
+              </div>
+              <p class="hint"><span class="num" id="auditCount">0</span> entri</p>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table audit-table">
+                <caption class="sr-only">Catatan audit kronologis</caption>
+                <thead><tr><th scope="col">Waktu Simulasi</th><th scope="col">Peran Petugas</th><th scope="col">Aksi</th><th scope="col">Target</th><th scope="col">Rincian</th></tr></thead>
+                <tbody id="auditTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Backup -->
+          <div class="admin-panel" role="tabpanel" id="atab-backup" aria-labelledby="at-backup" hidden>
+            <h2>Cadangan data</h2>
+            <div class="backup-grid">
+              <article class="backup-card">
+                <h3>Export JSON</h3>
+                <p>Unduh seluruh database simulasi sebagai berkas JSON.</p>
+                <button class="btn btn-primary" type="button" id="exportJsonBtn"><svg width="18" height="18" aria-hidden="true"><use href="#i-download"/></svg> Unduh Cadangan</button>
+              </article>
+              <article class="backup-card">
+                <h3>Import / Restore JSON</h3>
+                <p>Pilih berkas cadangan, periksa pratinjau, lalu terapkan.</p>
+                <div class="field"><label for="importJsonInput">Berkas cadangan (.json)</label><input id="importJsonInput" type="file" accept=".json,application/json"></div>
+                <div class="backup-preview" id="importPreview" aria-live="polite"></div>
+                <button class="btn btn-primary" type="button" id="importApplyBtn" disabled><svg width="18" height="18" aria-hidden="true"><use href="#i-upload"/></svg> Terapkan Restore</button>
+              </article>
+              <article class="backup-card">
+                <h3>Periksa integritas</h3>
+                <p>Cek saldo tidak negatif, kecocokan mutasi dengan saldo, dan relasi data.</p>
+                <button class="btn btn-ghost" type="button" id="integrityBtn">Periksa Integritas</button>
+                <div class="backup-preview" id="integrityResult" aria-live="polite"></div>
+              </article>
+              <article class="backup-card backup-danger">
+                <h3>Reset Pabrik</h3>
+                <p>Mengembalikan seluruh data ke kondisi awal (akun demo dan rekan demo dibuat ulang). Tidak bisa dibatalkan.</p>
+                <div class="field"><label for="factoryConfirmInput">Ketik RESET untuk melanjutkan</label><input id="factoryConfirmInput" type="text" autocomplete="off"></div>
+                <button class="btn btn-ghost" type="button" id="factoryResetBtn">Reset Pabrik</button>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer" id="siteFooter">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand-light" href="#beranda" data-route="beranda" aria-label="Cheeko Bank, ke Beranda">
+        <svg class="brand-mark" width="40" height="40" aria-hidden="true"><use href="#i-hamster"/></svg>
+        <span class="brand-text">Cheeko<span class="brand-sub">Bank</span></span>
+      </a>
+      <p>PT Bank Cheeko Digital Indonesia<br>Simpan Sigap, Transaksi Lantam 24/7.</p>
+    </div>
+    <nav aria-label="Navigasi footer">
+      <h2 class="footer-h">Jelajahi</h2>
+      <ul>
+        <li><a href="#profil" data-route="profil">Profil & Filosofi</a></li>
+        <li><a href="#simpanan" data-route="simpanan">Produk Simpanan</a></li>
+        <li><a href="#kredit" data-route="kredit">Produk Kredit</a></li>
+        <li><a href="#daftar" data-route="daftar" data-open-account="">Buka Rekening</a></li>
+        <li><a href="#lantam" data-route="lantam">Cheeko Lantam</a></li>
+        <li><a href="#legal" data-route="legal">Hukum & Legalitas</a></li>
+        <li><button class="link-inline footer-link" type="button" data-open-summary>Rangkuman Layanan Sesi</button></li>
+      </ul>
+    </nav>
+    <div class="footer-legal">
+      <h2 class="footer-h">Keamanan & kepatuhan</h2>
+      <p><svg width="18" height="18" aria-hidden="true"><use href="#i-shield"/></svg> Dana nasabah dijamin LPS sampai Rp2 Miliar per nasabah per bank, sesuai ketentuan penjaminan yang berlaku.</p>
+      <p>Layanan mengikuti prinsip peraturan OJK (POJK), UU Pelindungan Data Pribadi (UU PDP), dan penerapan program APU-PPT.</p>
+      <p>Waspada phishing. Cheeko Bank tidak pernah meminta PIN, OTP, atau kata sandi lewat telepon, chat, maupun email.</p>
+    </div>
+  </div>
+  <div class="container footer-disclaimer">
+    <p><strong>Disclaimer akademik.</strong> Situs ini adalah prototipe untuk Tugas UAS Mata Kuliah Perbankan, D-IV Manajemen Informatika, Politeknik Negeri Sriwijaya. Cheeko Bank adalah bank fiktif untuk pembelajaran, bukan lembaga keuangan berizin. Seluruh data, saldo, dan transaksi adalah simulasi dan disimpan hanya di perangkat Anda.</p>
+  </div>
+</footer>
+
+<!-- ============ MODAL RIPLAY ============ -->
+<div class="overlay" id="riplayModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="riplayTitle" tabindex="-1">
+    <header class="modal-head">
+      <div>
+        <p class="modal-kicker">Ringkasan Informasi Produk dan Layanan</p>
+        <h2 id="riplayTitle">Produk</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Tutup"><svg width="22" height="22" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="modal-body" id="riplayBody"></div>
+    <footer class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close>Tutup</button>
+      <button class="btn btn-primary" type="button" id="riplayCta">Buka Rekening Ini →</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ MODAL E-RECEIPT ============ -->
+<div class="overlay" id="receiptModal" hidden>
+  <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="receiptTitle" tabindex="-1">
+    <header class="modal-head">
+      <div>
+        <p class="modal-kicker">e-Receipt</p>
+        <h2 id="receiptTitle">Transaksi berhasil</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Tutup"><svg width="22" height="22" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="modal-body" id="receiptBody"></div>
+    <footer class="modal-foot">
+      <button class="btn btn-ghost" type="button" id="receiptPrint">Cetak Bukti</button>
+      <button class="btn btn-primary" type="button" data-close>Selesai</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ DRAWER LANTAM CARE ============ -->
+<div class="overlay overlay-drawer" id="careDrawer" hidden>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="careTitle" tabindex="-1">
+    <header class="modal-head">
+      <h2 id="careTitle">Lantam Care</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Tutup"><svg width="22" height="22" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <p>Tim Lantam Care siaga 24 jam, 7 hari seminggu.</p>
+      <ul class="care-list">
+        <li><strong>Telepon</strong><span class="num">1500-824</span></li>
+        <li><strong>Email</strong><span>care@cheekobank.example</span></li>
+        <li><strong>Lapor kartu hilang</strong><span>Blokir kartu langsung lewat telepon, 24 jam.</span></li>
+        <li><strong>Kanal tunai</strong><span>Loket Teller Rp0 · Agen dan ritel mitra · ATM GPN / Bersama / PRIMA Rp7.500, limit Rp10.000.000 per hari.</span></li>
+      </ul>
+      <button class="btn btn-primary btn-block" type="button" id="careOpenAI">Tanya Cheeko AI Advisor →</button>
+      <a class="btn btn-ghost btn-block" href="#legal" data-route="legal">Kirim Pengaduan di Halaman Hukum →</a>
+      <div class="care-warn">
+        <h3>Waspada phishing</h3>
+        <p>Petugas Cheeko tidak pernah meminta PIN atau kode OTP. Jika ada yang memintanya, hentikan percakapan dan hubungi nomor resmi di atas.</p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ============ PANEL NOTIFIKASI ============ -->
+<div class="overlay overlay-drawer" id="notifPanel" hidden>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="notifTitle" tabindex="-1">
+    <header class="modal-head">
+      <h2 id="notifTitle">Notifikasi</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Tutup"><svg width="22" height="22" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <ul class="notif-list" id="notifList"></ul>
+      <button class="btn btn-ghost btn-block" type="button" id="notifMarkRead">Tandai Semua Sudah Dibaca</button>
+    </div>
+  </aside>
+</div>
+
+<!-- ============ MODAL RANGKUMAN SESI ============ -->
+<div class="overlay" id="summaryModal" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="summaryTitle" tabindex="-1">
+    <header class="modal-head">
+      <div>
+        <p class="modal-kicker">Penutupan role play</p>
+        <h2 id="summaryTitle">Rangkuman Layanan Sesi</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Tutup"><svg width="22" height="22" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="modal-body" id="summaryBody"></div>
+    <div class="modal-body summary-note-wrap">
+      <div class="field">
+        <label for="summaryNote">Catatan fasilitator (tidak disimpan)</label>
+        <textarea id="summaryNote" rows="3" maxlength="500"></textarea>
+      </div>
+    </div>
+    <footer class="modal-foot">
+      <button class="btn btn-ghost" type="button" id="summaryPrint"><svg width="18" height="18" aria-hidden="true"><use href="#i-printer"/></svg> Cetak Rangkuman</button>
+      <button class="btn btn-primary" type="button" data-close>Selesai</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ MODAL IDLE ============ -->
+<div class="overlay" id="idleModal" hidden>
+  <div class="modal modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="idleTitle" aria-describedby="idleDesc" tabindex="-1">
+    <header class="modal-head">
+      <h2 id="idleTitle">Sesi akan berakhir</h2>
+    </header>
+    <div class="modal-body">
+      <p id="idleDesc">Tidak ada aktivitas terdeteksi. Anda akan keluar otomatis dalam <strong class="num" id="idleCountdown">60</strong> detik.</p>
+    </div>
+    <footer class="modal-foot">
+      <button class="btn btn-ghost" type="button" id="idleLogout">Keluar Sekarang</button>
+      <button class="btn btn-primary" type="button" id="idleStay">Tetap Masuk</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ LEMBAR CETAK E-STATEMENT ============ -->
+<section class="print-sheet" id="statementSheet" aria-hidden="true">
+  <header class="print-head">
+    <svg width="44" height="44" aria-hidden="true"><use href="#i-hamster"/></svg>
+    <div>
+      <h2>Cheeko Bank · e-Statement</h2>
+      <p>PT Bank Cheeko Digital Indonesia</p>
+    </div>
+  </header>
+  <dl class="print-identity">
+    <div><dt>Nama Nasabah</dt><dd id="stmtName">-</dd></div>
+    <div><dt>Nomor Rekening</dt><dd class="num" id="stmtAccNo">-</dd></div>
+    <div><dt>Produk</dt><dd id="stmtProduct">-</dd></div>
+    <div><dt>Status Akun</dt><dd id="stmtStatus">-</dd></div>
+    <div><dt>Tanggal Simulasi</dt><dd class="num" id="stmtSimDate">-</dd></div>
+    <div><dt>Saldo Akhir</dt><dd class="num" id="stmtEndBalance">Rp0</dd></div>
+  </dl>
+  <table class="print-table">
+    <caption class="sr-only">Mutasi rekening</caption>
+    <thead><tr><th scope="col">Tanggal</th><th scope="col">Keterangan</th><th scope="col">Masuk</th><th scope="col">Keluar</th><th scope="col">Saldo</th></tr></thead>
+    <tbody id="stmtTable"></tbody>
+  </table>
+  <p class="print-foot">Dana dijamin LPS sampai Rp2 Miliar per nasabah per bank. Dokumen ini adalah simulasi akademik Politeknik Negeri Sriwijaya dan bukan bukti transaksi perbankan yang sah.</p>
+</section>
+
+<!-- ============ CHEEKO AI ADVISOR ============ -->
+<button class="ai-fab" id="aiFab" type="button" aria-expanded="false" aria-controls="aiPanel" aria-label="Buka Cheeko AI Advisor">
+  <svg width="30" height="30" aria-hidden="true"><use href="#i-hamster"/></svg>
+  <span class="ai-fab-text">Tanya Cheeko</span>
+</button>
+
+<section class="ai-panel" id="aiPanel" role="dialog" aria-modal="false" aria-labelledby="aiTitle" hidden>
+  <header class="ai-head">
+    <span class="ai-avatar"><svg width="34" height="34" aria-hidden="true"><use href="#i-hamster"/></svg></span>
+    <div>
+      <h2 id="aiTitle">Cheeko AI Advisor</h2>
+      <p>Asisten virtual 24/7</p>
+    </div>
+    <button class="icon-btn icon-btn-light" type="button" id="aiClose" aria-label="Tutup asisten"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </header>
+  <div class="ai-messages" id="aiMessages" role="log" aria-live="polite" aria-label="Percakapan dengan Cheeko AI Advisor"></div>
+  <div class="ai-pills" id="aiPills" aria-label="Pertanyaan cepat">
+    <button type="button" class="chip" data-ai-pill="Produk apa yang cocok untuk UMKM?">Produk untuk UMKM</button>
+    <button type="button" class="chip" data-ai-pill="Tabungan apa yang cocok untuk mahasiswa?">Tabungan mahasiswa</button>
+    <button type="button" class="chip" data-ai-pill="Berapa bunga deposito dan pajaknya?">Bunga deposito & pajak</button>
+    <button type="button" class="chip" data-ai-pill="Apakah dana saya aman dan dijamin LPS?">Keamanan & LPS</button>
+  </div>
+  <form class="ai-form" id="aiForm" autocomplete="off">
+    <label class="sr-only" for="aiInput">Tulis pertanyaan Anda</label>
+    <input id="aiInput" type="text" placeholder="Tanya soal produk, kredit, tunai, atau kantor cabang" maxlength="200">
+    <button class="ai-send" type="submit" aria-label="Kirim pertanyaan"><svg width="20" height="20" aria-hidden="true"><use href="#i-send"/></svg></button>
+  </form>
+</section>
+
+<div class="overlay" id="reasonModal" hidden>
+  <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="reasonTitle" tabindex="-1">
+    <header class="modal-head">
+      <h2 id="reasonTitle">Tulis alasan</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Tutup"><svg width="22" height="22" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <div class="field">
+        <label for="reasonInput" id="reasonLabel">Alasan (minimal 10 karakter)</label>
+        <textarea id="reasonInput" rows="4" maxlength="300"></textarea>
+      </div>
+      <p class="form-error" id="reasonError" role="alert" aria-live="polite"></p>
+    </div>
+    <footer class="modal-foot">
+      <button class="btn btn-ghost" type="button" data-close>Batal</button>
+      <button class="btn btn-primary" type="button" id="reasonConfirm">Konfirmasi</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ MODAL DETAIL NASABAH ============ -->
+<div class="overlay" id="custDetailModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="custDetailTitle" tabindex="-1">
+    <header class="modal-head">
+      <div>
+        <p class="modal-kicker">Detail nasabah</p>
+        <h2 id="custDetailTitle">Data nasabah</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Tutup"><svg width="22" height="22" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="modal-body" id="custDetailBody"></div>
+    <footer class="modal-foot" id="custDetailActions">
+      <button class="btn btn-ghost" type="button" data-close>Tutup</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ MODAL RANGKUMAN SESI ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<noscript>
+  <div class="noscript">Cheeko Bank memerlukan JavaScript untuk menjalankan simulasi perbankan. Aktifkan JavaScript pada peramban Anda.</div>
+</noscript>
+
+<script src="./sync.js" defer></script>
+<script src="./script.js" defer></script>
+<script src="./script-admin.js" defer></script>
+
+</body>
+</html>
